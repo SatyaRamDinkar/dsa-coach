@@ -1,0 +1,25 @@
+{
+  "source": "Sripriya - DSA file (NeetCode)",
+  "main_topic": "01. Arrays",
+  "sub_topic": "1-D Arrays",
+  "sessions": [
+    {
+      "date": "20-12-2026",
+      "problems": [
+        { "number": 1672, "title": "Richest Customer Wealth", "id": "1672-richest-customer-wealth", "difficulty": "Easy", "status": "todo" },
+        { "number": 1, "title": "Two Sum", "id": "0001-two-sum", "difficulty": "Easy", "status": "ready" },
+        { "number": 1351, "title": "Count Negative Numbers in a Sorted Matrix", "id": "1351-count-negative-numbers-in-a-sorted-matrix", "difficulty": "Easy", "status": "todo" },
+        { "number": 31, "title": "Next Permutation", "id": "0031-next-permutation", "difficulty": "Medium", "status": "todo" },
+        { "number": 4, "title": "Median of Two Sorted Arrays", "id": "0004-median-of-two-sorted-arrays", "difficulty": "Hard", "status": "todo" }
+      ]
+    },
+    {
+      "date": "21-12-2026",
+      "problems": [
+        { "number": 1979, "title": "Find Greatest Common Divisor of Array", "id": "1979-find-greatest-common-divisor-of-array", "difficulty": "Easy", "status": "todo" },
+        { "number": 15, "title": "3Sum", "id": "0015-3sum", "difficulty": "Medium", "status": "todo" },
+        { "number": 728, "title": "Self Dividing Numbers", "id": "0728-self-dividing-numbers", "difficulty": "Easy", "status": "todo" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Contains Duplicate",
+  "number": 217,
+  "difficulty": "Easy",
+  "topic": "Arrays & Hashing",
+  "statement": "You have a list of numbers. Return true if any number appears at least twice. Return false if every number is unique (all different).",
+  "examples": [
+    "nums = [1, 2, 3, 1] -> Output: true (1 appears twice).",
+    "nums = [1, 2, 3, 4] -> Output: false (all different).",
+    "nums = [1, 1, 1, 3, 3, 4, 3, 2, 4, 2] -> Output: true."
+  ],
+  "constraints": [
+    "The list can have 1 to 100,000 numbers.",
+    "Numbers can be negative, zero, or very large.",
+    "If the list has 0 or 1 numbers, return false."
+  ],
+  "intuition": "Keep a basket of numbers you have already seen; if a number is already inside, stop and say true!",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Compare Every Pair)",
+      "idea": [
+        "Pick the first number.",
+        "Compare it with every number that comes after it.",
+        "If two numbers are equal, return true right away.",
+        "If no pair matches, return false."
+      ],
+      "real_life": "You check if two kids in a line have the same sticker. You ask kid #1 to compare stickers with every kid behind them, then kid #2, and so on.",
+      "steps": [
+        { "array": [1, 2, 3, 1], "highlight": [0, 1], "found": [], "pointers": [], "caption": "Compare index 0 (1) with index 1 (2). Different." },
+        { "array": [1, 2, 3, 1], "highlight": [0, 2], "found": [], "pointers": [], "caption": "Compare index 0 (1) with index 2 (3). Different." },
+        { "array": [1, 2, 3, 1], "highlight": [], "found": [0, 3], "pointers": [], "caption": "Compare index 0 (1) with index 3 (1). Duplicate found! Return true." }
+      ],
+      "complexity": {
+        "time": "O(n^2) (slow) — comparing every pair gets very slow for big lists.",
+        "space": "O(1) (tiny) — no extra basket or copy needed."
+      },
+      "java": "public boolean bruteForce(int[] nums) {\n    if (nums == null || nums.length < 2) return false;\n    for (int i = 0; i < nums.length; i++) {\n        for (int j = i + 1; j < nums.length; j++) {\n            if (nums[i] == nums[j]) return true; // Duplicate!\n        }\n    }\n    return false;\n}",
+      "python": "def bruteForce(self, nums):\n    if not nums or len(nums) < 2: return False\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]: return True  # Duplicate!\n    return False"
+    },
+    {
+      "key": "better",
+      "label": "Better (Sort and Check Neighbors)",
+      "idea": [
+        "Sort a copy of the list from smallest to largest.",
+        "When sorted, equal numbers stand right next to each other.",
+        "Walk through the list once and compare each number to the one before it.",
+        "If two neighbors match, return true."
+      ],
+      "real_life": "You line up numbered cards from smallest to biggest. Now any matching cards are standing side by side, so you spot them easily.",
+      "steps": [
+        { "array": [1, 1, 2, 3], "highlight": [0, 1], "found": [], "pointers": [], "caption": "After sorting: [1, 1, 2, 3]. Check neighbors at index 0 and 1." },
+        { "array": [1, 1, 2, 3], "highlight": [], "found": [0, 1], "pointers": [], "caption": "1 == 1! Duplicate found right away. Return true." }
+      ],
+      "complexity": {
+        "time": "O(n log n) (faster) — sorting takes most of the time.",
+        "space": "O(n) (extra) — we sort a copy so we do not change the input."
+      },
+      "java": "public boolean better(int[] nums) {\n    if (nums == null || nums.length < 2) return false;\n    int[] copy = Arrays.copyOf(nums, nums.length);\n    Arrays.sort(copy); // Duplicates are now neighbors.\n    for (int i = 1; i < copy.length; i++) {\n        if (copy[i] == copy[i - 1]) return true;\n    }\n    return false;\n}",
+      "python": "def better(self, nums):\n    if not nums or len(nums) < 2: return False\n    sorted_nums = sorted(nums)  # Duplicates are now neighbors.\n    for i in range(1, len(sorted_nums)):\n        if sorted_nums[i] == sorted_nums[i - 1]: return True\n    return False"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (HashSet Basket)",
+      "idea": [
+        "Create an empty HashSet (a basket that checks membership super fast).",
+        "Look at each number in the list one by one.",
+        "If the number is already in the basket, return true.",
+        "Otherwise, put the number in the basket and keep going."
+      ],
+      "real_life": "You drop each toy into a magic box that instantly beeps if that exact toy is already inside.",
+      "steps": [
+        { "array": [1, 2, 3, 1], "highlight": [0], "found": [], "pointers": [], "caption": "See 1. Not in basket. Add 1 -> {1}." },
+        { "array": [1, 2, 3, 1], "highlight": [1], "found": [], "pointers": [], "caption": "See 2. Not in basket. Add 2 -> {1, 2}." },
+        { "array": [1, 2, 3, 1], "highlight": [2], "found": [], "pointers": [], "caption": "See 3. Not in basket. Add 3 -> {1, 2, 3}." },
+        { "array": [1, 2, 3, 1], "highlight": [], "found": [3], "pointers": [], "caption": "See 1 again! Already in basket -> return true!" }
+      ],
+      "complexity": {
+        "time": "O(n) (very fast) — we visit each number only once.",
+        "space": "O(n) (extra) — the basket may hold up to n unique numbers."
+      },
+      "java": "public boolean optimal(int[] nums) {\n    if (nums == null || nums.length < 2) return false;\n    Set<Integer> seen = new HashSet<>(); // Basket of seen numbers.\n    for (int num : nums) {\n        if (seen.contains(num)) return true; // Seen before!\n        seen.add(num);\n    }\n    return false;\n}",
+      "python": "def optimal(self, nums):\n    if not nums or len(nums) < 2: return False\n    seen = set()  # Basket of seen numbers.\n    for num in nums:\n        if num in seen: return True  # Seen before!\n        seen.add(num)\n    return False"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What data structure (container) makes the optimal solution super fast?",
+      "options": ["HashSet (set)", "Two nested loops", "A slow scanner", "A stack of strings"],
+      "answer": 0,
+      "explanation": "A HashSet checks if we saw a number before in O(1) average time."
+    },
+    {
+      "question": "After sorting [4, 2, 9, 2], where will the duplicate 2s be?",
+      "options": ["At opposite ends", "Next to each other", "Removed automatically", "At index 3 and 4"],
+      "answer": 1,
+      "explanation": "Sorting puts equal values right next to each other: [2, 2, 4, 9]."
+    },
+    {
+      "question": "What should Contains Duplicate return for an empty list []?",
+      "options": ["true", "false", "-1", "null"],
+      "answer": 1,
+      "explanation": "An empty list has no repeated numbers, so the answer is false."
+    }
+  ],
+  "remember": "Remember this: drop each number into a HashSet; the first repeat means true."
+}

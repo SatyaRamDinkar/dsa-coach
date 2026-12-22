@@ -1,0 +1,29 @@
+[
+  {
+    "id": "0001-two-sum",
+    "number": 1,
+    "title": "Two Sum",
+    "slug": "two-sum",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "status": "todo"
+  },
+  {
+    "id": "0242-valid-anagram",
+    "number": 242,
+    "title": "Valid Anagram",
+    "slug": "valid-anagram",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "status": "todo"
+  },
+  {
+    "id": "0217-contains-duplicate",
+    "number": 217,
+    "title": "Contains Duplicate",
+    "slug": "contains-duplicate",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "status": "todo"
+  }
+]

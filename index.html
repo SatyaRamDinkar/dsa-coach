@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Coach — Learn LeetCode Simply</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">DC</span>
+        <span>DSA Coach</span>
+      </a>
+      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode">
+        Dark Mode
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Learn DSA in Very Simple English</h1>
+      <p class="hero-sub">
+        Every problem has a real-life story, colorful step-by-step visuals,
+        brute force, better, and optimal solutions in Java and Python.
+      </p>
+      <div class="progress-card">
+        <div class="progress-top">
+          <span id="progress-label">0 of 0 problems done</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filter problems">
+      <input
+        id="search-input"
+        class="input"
+        type="search"
+        placeholder="Search by number, title, or topic..."
+        aria-label="Search problems"
+      />
+      <select id="difficulty-filter" class="select" aria-label="Filter by difficulty">
+        <option value="all">All difficulties</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+      <select id="status-filter" class="select" aria-label="Filter by status">
+        <option value="all">All status</option>
+        <option value="done">Done</option>
+        <option value="todo">Not done</option>
+      </select>
+    </section>
+
+    <section id="problem-grid" class="problem-grid" aria-live="polite"></section>
+    <p id="empty-state" class="empty-state hidden">
+      No problems match your search. Try another word or reset the filters.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>100% free, offline-friendly DSA Coach. Progress is saved in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

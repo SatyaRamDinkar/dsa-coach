@@ -1,0 +1,110 @@
+{
+  "title": "Valid Anagram",
+  "number": 242,
+  "difficulty": "Easy",
+  "topic": "Arrays & Hashing",
+  "statement": "You have two words, s and t. Check if t can be made by rearranging all the letters of s using each letter the exact same number of times.",
+  "examples": [
+    "s = \"anagram\", t = \"nagaram\" -> Output: true",
+    "s = \"rat\", t = \"car\" -> Output: false"
+  ],
+  "constraints": [
+    "Both words have between 1 and 50,000 letters.",
+    "Words use lowercase English letters.",
+    "If the two words have different lengths, the answer is immediately false."
+  ],
+  "intuition": "Two words are anagrams if they have the exact same count of every single letter.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Cross Off Letters)",
+      "idea": [
+        "First check if both words have the same length.",
+        "Take each letter from the first word.",
+        "Search the second word for an unused copy of that letter.",
+        "Cross it off if found; if missing, return false."
+      ],
+      "real_life": "You have two piles of fridge magnet letters. You pick one magnet from the first pile, hunt for the same letter in the second pile, and put both aside.",
+      "steps": [
+        { "array": ["r", "a", "t"], "highlight": [0], "found": [], "pointers": [], "caption": "Look at 'r' in s. Search t = ['c','a','r'] for 'r' — found at index 2!" },
+        { "array": ["r", "a", "t"], "highlight": [1], "found": [0], "pointers": [], "caption": "Look at 'a' in s. Search t for 'a' — found at index 1!" },
+        { "array": ["r", "a", "t"], "highlight": [2], "found": [0, 1], "pointers": [], "caption": "Look at 't' in s. Not in t! Return false." }
+      ],
+      "complexity": {
+        "time": "O(n^2) (slow) — searching the second word for each letter takes long.",
+        "space": "O(n) (extra) — we track which letters are already crossed off."
+      },
+      "java": "public boolean bruteForce(String s, String t) {\n    if (s == null || t == null || s.length() != t.length()) return false;\n    char[] tChars = t.toCharArray();\n    boolean[] used = new boolean[tChars.length];\n    for (int i = 0; i < s.length(); i++) {\n        boolean matched = false;\n        for (int j = 0; j < tChars.length; j++) {\n            if (!used[j] && tChars[j] == s.charAt(i)) { used[j] = true; matched = true; break; }\n        }\n        if (!matched) return false;\n    }\n    return true;\n}",
+      "python": "def bruteForce(self, s, t):\n    if s is None or t is None or len(s) != len(t): return False\n    t_list = list(t)\n    used = [False] * len(t_list)\n    for ch in s:\n        matched = False\n        for j, tch in enumerate(t_list):\n            if not used[j] and tch == ch:\n                used[j] = True; matched = True; break\n        if not matched: return False\n    return True"
+    },
+    {
+      "key": "better",
+      "label": "Better (Sort Both Words)",
+      "idea": [
+        "Check if both words have the same length.",
+        "Sort the letters of s alphabetically (a to z).",
+        "Sort the letters of t alphabetically (a to z).",
+        "If both sorted words look identical, return true."
+      ],
+      "real_life": "You put both sets of letter tiles in ABC order. If both rows spell the exact same ABC line, they had the same letters!",
+      "steps": [
+        { "array": ["a", "n", "a", "g"], "highlight": [0, 1, 2, 3], "found": [], "pointers": [], "caption": "Start with unsorted letters of s." },
+        { "array": ["a", "a", "g", "n"], "highlight": [], "found": [0, 1, 2, 3], "pointers": [], "caption": "After sorting both words, compare them side by side. Identical -> true!" }
+      ],
+      "complexity": {
+        "time": "O(n log n) (faster) — sorting the letters takes most of the time.",
+        "space": "O(n) (extra) — storing the sorted copies of the letters."
+      },
+      "java": "public boolean better(String s, String t) {\n    if (s == null || t == null || s.length() != t.length()) return false;\n    char[] a = s.toCharArray();\n    char[] b = t.toCharArray();\n    Arrays.sort(a); // Sort s alphabetically.\n    Arrays.sort(b); // Sort t alphabetically.\n    return Arrays.equals(a, b); // Same letters in exact order?\n}",
+      "python": "def better(self, s, t):\n    if s is None or t is None or len(s) != len(t): return False\n    return sorted(s) == sorted(t)  # Compare sorted letters."
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Count Letters with HashMap)",
+      "idea": [
+        "Check if both words have the same length.",
+        "Use one notebook (HashMap) to count each letter.",
+        "Add +1 for every letter in s, and -1 for every letter in t.",
+        "If every letter count ends at 0, the words are anagrams!"
+      ],
+      "real_life": "Imagine a piggy bank for each letter. Word s puts 1 coin in. Word t takes 1 coin out. If every piggy bank is empty (0) at the end, they match!",
+      "steps": [
+        { "array": ["c", "a", "t"], "highlight": [0], "found": [], "pointers": [], "caption": "Letter 'c': add +1 from s. Subtract -1 from t ('c' in 'act'). Balance = 0." },
+        { "array": ["c", "a", "t"], "highlight": [1], "found": [0], "pointers": [], "caption": "Letter 'a': add +1 from s. Subtract -1 from t. Balance = 0." },
+        { "array": ["c", "a", "t"], "highlight": [], "found": [0, 1, 2], "pointers": [], "caption": "All letter counts are 0! Return true." }
+      ],
+      "complexity": {
+        "time": "O(n) (very fast) — we read each word just once.",
+        "space": "O(k) (small) — k is the number of unique letters (at most 26 for lowercase English)."
+      },
+      "java": "public boolean optimal(String s, String t) {\n    if (s == null || t == null || s.length() != t.length()) return false;\n    Map<Character, Integer> count = new HashMap<>();\n    for (int i = 0; i < s.length(); i++) {\n        count.put(s.charAt(i), count.getOrDefault(s.charAt(i), 0) + 1);\n        count.put(t.charAt(i), count.getOrDefault(t.charAt(i), 0) - 1);\n    }\n    for (int val : count.values()) if (val != 0) return false;\n    return true;\n}",
+      "python": "def optimal(self, s, t):\n    if s is None or t is None or len(s) != len(t): return False\n    count = {}\n    for c1, c2 in zip(s, t):\n        count[c1] = count.get(c1, 0) + 1\n        count[c2] = count.get(c2, 0) - 1\n    return all(v == 0 for v in count.values())"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is the very first quick check we should do for Valid Anagram?",
+      "options": [
+        "Check if both words start with 'a'",
+        "Check if both words have the same length",
+        "Reverse the first word",
+        "Sort the second word twice"
+      ],
+      "answer": 1,
+      "explanation": "If lengths differ, the words cannot have the exact same letters."
+    },
+    {
+      "question": "In the optimal approach, what should every count in the HashMap be at the end?",
+      "options": ["1", "-1", "0", "The length of s"],
+      "answer": 2,
+      "explanation": "Adding 1 for s and subtracting 1 for t cancels out to 0 when both match."
+    },
+    {
+      "question": "Which approach is faster for very long words?",
+      "options": ["Brute force", "Sorting", "Counting with a HashMap", "All are the same speed"],
+      "answer": 2,
+      "explanation": "Counting takes O(n) time, which beats O(n log n) sorting and O(n^2) brute force."
+    }
+  ],
+  "remember": "Remember this: count +1 for the first word and -1 for the second word; all zeros means anagram."
+}

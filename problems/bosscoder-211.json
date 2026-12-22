@@ -1,0 +1,493 @@
+{
+  "title": "DSA Sheet by Bosscoder Academy",
+  "total_problems": 211,
+  "default_language": "Java",
+  "topics": [
+    {
+      "topic": "01 ARRAYS",
+      "subtopics": [
+        {
+          "name": "1-D Array",
+          "problems": [
+            { "num": 1, "title": "Richest Customer Wealth" },
+            { "num": 2, "title": "Two Sum" },
+            { "num": 3, "title": "Count Negative Numbers in a Sorted Matrix" },
+            { "num": 4, "title": "Next Permutation" },
+            { "num": 5, "title": "Median of Two Sorted Arrays" },
+            { "num": 6, "title": "Find Greatest Common Divisor of Array" },
+            { "num": 7, "title": "Self Dividing Numbers" },
+            { "num": 8, "title": "Inversion of Array - 1587115620" },
+            { "num": 9, "title": "Reverse Pairs" }
+          ]
+        },
+        {
+          "name": "2-D Array",
+          "problems": [
+            { "num": 10, "title": "Special Positions in a Binary Matrix" },
+            { "num": 11, "title": "Transpose Matrix" },
+            { "num": 12, "title": "01 Matrix" },
+            { "num": 13, "title": "Spiral Matrix" },
+            { "num": 14, "title": "Pascal's Triangle" }
+          ]
+        },
+        {
+          "name": "Prefix Sum",
+          "problems": [
+            { "num": 15, "title": "Minimum Size Subarray Sum" },
+            { "num": 16, "title": "Running Sum of 1d Array" },
+            { "num": 17, "title": "Range Sum Query 2D Immutable" }
+          ]
+        },
+        {
+          "name": "Kadane's Algorithm",
+          "problems": [
+            { "num": 18, "title": "Maximum Subarray" },
+            { "num": 19, "title": "Maximum Sum Circular Subarray" },
+            { "num": 20, "title": "Longest Turbulent Subarray" }
+          ]
+        },
+        {
+          "name": "Sliding Window (Fixed/Variable Size)",
+          "problems": [
+            { "num": 21, "title": "Contains Duplicate II" },
+            { "num": 22, "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold" },
+            { "num": 23, "title": "Minimum Size Subarray Sum" },
+            { "num": 24, "title": "Longest Substring Without Repeating Characters" },
+            { "num": 25, "title": "Longest Repeating Character Replacement" }
+          ]
+        },
+        {
+          "name": "Two Pointers",
+          "problems": [
+            { "num": 26, "title": "Container With Most Water" },
+            { "num": 27, "title": "Trapping Rain Water" },
+            { "num": 28, "title": "Two Sum II - Input Array Is Sorted" },
+            { "num": 29, "title": "K-diff Pairs in an Array" },
+            { "num": 30, "title": "Find K Closest Elements" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "02 BINARY SEARCH",
+      "subtopics": [
+        {
+          "name": "Binary Search",
+          "problems": [
+            { "num": 31, "title": "Search in Rotated Sorted Array" },
+            { "num": 32, "title": "Remove Duplicates from Sorted Array" },
+            { "num": 33, "title": "Find First and Last Position of Element in Sorted Array" },
+            { "num": 34, "title": "Search a 2D Matrix" },
+            { "num": 35, "title": "Find Peak Element" },
+            { "num": 36, "title": "Single Element in a Sorted Array" },
+            { "num": 37, "title": "Preimage Size of Factorial Zeroes Function" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "03 SORTING",
+      "subtopics": [
+        {
+          "name": "Sorting",
+          "problems": [
+            { "num": 38, "title": "Check if Two Arrays Are Equal or Not" },
+            { "num": 39, "title": "Binary Array Sorting" },
+            { "num": 40, "title": "Sort Colors" },
+            { "num": 41, "title": "Kth Largest Element in an Array" },
+            { "num": 42, "title": "Minimum Absolute Difference" },
+            { "num": 43, "title": "K Closest Points to Origin" },
+            { "num": 44, "title": "Max Chunks To Make Sorted" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "04 HASHING",
+      "subtopics": [
+        {
+          "name": "Hashing",
+          "problems": [
+            { "num": 45, "title": "Contiguous Array" },
+            { "num": 46, "title": "Longest Consecutive Sequence" },
+            { "num": 47, "title": "Subarray Sum Equals K" },
+            { "num": 48, "title": "Valid Anagram" },
+            { "num": 49, "title": "Valid Sudoku" },
+            { "num": 50, "title": "Ugly Number II" },
+            { "num": 51, "title": "Subarray Sum Equals K" },
+            { "num": 52, "title": "Max Points on a Line" },
+            { "num": 53, "title": "Palindrome Pairs" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "05 LINKED LISTS",
+      "subtopics": [
+        {
+          "name": "Linked Lists",
+          "problems": [
+            { "num": 54, "title": "Middle of the Linked List" },
+            { "num": 55, "title": "Maximum Twin Sum of a Linked List" },
+            { "num": 56, "title": "Merge Two Sorted Lists" },
+            { "num": 57, "title": "Linked List Cycle" },
+            { "num": 58, "title": "Reverse Nodes in k-Group" },
+            { "num": 59, "title": "Remove Nth Node From End of List" },
+            { "num": 60, "title": "Linked List Cycle II" },
+            { "num": 61, "title": "Delete Node in a Linked List" },
+            { "num": 62, "title": "Reverse Linked List" },
+            { "num": 63, "title": "Palindrome Linked List" },
+            { "num": 64, "title": "Remove Linked List Elements" },
+            { "num": 65, "title": "Convert Binary Number in a Linked List to Integer" },
+            { "num": 66, "title": "Remove Duplicates from Sorted List II" },
+            { "num": 67, "title": "Reverse Linked List II" },
+            { "num": 68, "title": "Sort List" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "06 STACK AND QUEUE",
+      "subtopics": [
+        {
+          "name": "Stack and Queue",
+          "problems": [
+            { "num": 69, "title": "Implement Stack using Queues" },
+            { "num": 70, "title": "Implement Queue using Stacks" },
+            { "num": 71, "title": "Backspace String Compare" },
+            { "num": 72, "title": "Baseball Game" },
+            { "num": 73, "title": "Longest Valid Parentheses" },
+            { "num": 74, "title": "Evaluate Reverse Polish Notation" },
+            { "num": 75, "title": "Daily Temperatures" },
+            { "num": 76, "title": "Largest Rectangle in Histogram" },
+            { "num": 77, "title": "Min Stack" },
+            { "num": 78, "title": "Minimum Remove to Make Valid Parentheses" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "07 HEAP",
+      "subtopics": [
+        {
+          "name": "Heap",
+          "problems": [
+            { "num": 79, "title": "Find Median from Data Stream" },
+            { "num": 80, "title": "Merge k Sorted Lists" },
+            { "num": 81, "title": "Find K Pairs with Smallest Sums" },
+            { "num": 82, "title": "Meeting Rooms II" },
+            { "num": 83, "title": "Top K Frequent Elements" },
+            { "num": 84, "title": "K Closest Points to Origin" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "07 RECURSION & BACKTRACKING",
+      "subtopics": [
+        {
+          "name": "Recursion",
+          "problems": [
+            { "num": 85, "title": "Count Good Numbers" },
+            { "num": 86, "title": "Permutations" },
+            { "num": 87, "title": "Permutations II" },
+            { "num": 88, "title": "Subsets" },
+            { "num": 89, "title": "Basic Calculator" },
+            { "num": 90, "title": "Wildcard Matching" }
+          ]
+        },
+        {
+          "name": "Backtracking",
+          "problems": [
+            { "num": 91, "title": "Combinations" },
+            { "num": 92, "title": "Combination Sum" },
+            { "num": 93, "title": "Combination Sum III" },
+            { "num": 94, "title": "Letter Combinations of a Phone Number" },
+            { "num": 95, "title": "Gray Code" },
+            { "num": 96, "title": "Letter Case Permutation" },
+            { "num": 97, "title": "N-Queens" },
+            { "num": 98, "title": "Sudoku Solver" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "08 TREES",
+      "subtopics": [
+        {
+          "name": "Binary Tree",
+          "problems": [
+            { "num": 99, "title": "Construct Binary Tree from Inorder and Postorder Traversal" },
+            { "num": 100, "title": "Construct Binary Tree from Preorder and Inorder Traversal" },
+            { "num": 101, "title": "Path Sum" },
+            { "num": 102, "title": "Same Tree" }
+          ]
+        },
+        {
+          "name": "Level Order Traversal (BFS)",
+          "problems": [
+            { "num": 103, "title": "Binary Tree Level Order Traversal" },
+            { "num": 104, "title": "Invert Binary Tree" },
+            { "num": 105, "title": "Minimum Cost Tree From Leaf Values" },
+            { "num": 106, "title": "Binary Tree Zigzag Level Order Traversal" }
+          ]
+        },
+        {
+          "name": "DFS (Recursive & Iterative)",
+          "problems": [
+            { "num": 107, "title": "Maximum Depth of Binary Tree" },
+            { "num": 108, "title": "Sum of Left Leaves" },
+            { "num": 109, "title": "Binary Tree Right Side View" },
+            { "num": 110, "title": "Path Sum II" },
+            { "num": 111, "title": "Path Sum III" }
+          ]
+        },
+        {
+          "name": "BST",
+          "problems": [
+            { "num": 112, "title": "Lowest Common Ancestor of a Binary Search Tree" },
+            { "num": 113, "title": "Closest Binary Search Tree Value II" },
+            { "num": 114, "title": "Trim a Binary Search Tree" },
+            { "num": 115, "title": "Search in a Binary Search Tree" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "09 TREES II",
+      "subtopics": [
+        {
+          "name": "BBST (AVL Tree)",
+          "problems": [
+            { "num": 116, "title": "Queue Reconstruction by Height" },
+            { "num": 117, "title": "Binary Tree Pruning" },
+            { "num": 118, "title": "Balance a Binary Search Tree" },
+            { "num": 119, "title": "Balanced Binary Tree" }
+          ]
+        },
+        {
+          "name": "Trie",
+          "problems": [
+            { "num": 120, "title": "Implement Trie (Prefix Tree)" },
+            { "num": 121, "title": "Design Add and Search Words Data Structure" },
+            { "num": 122, "title": "Word Search II" }
+          ]
+        },
+        {
+          "name": "Union-Find (Disjoint Set)",
+          "problems": [
+            { "num": 123, "title": "Redundant Connection" },
+            { "num": 124, "title": "Accounts Merge" }
+          ]
+        },
+        {
+          "name": "Segment Tree (Range Queries)",
+          "problems": [
+            { "num": 125, "title": "Range Sum Query Mutable" },
+            { "num": 126, "title": "Longest Increasing Subsequence II" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "10 GRAPHS",
+      "subtopics": [
+        {
+          "name": "BFS & DFS",
+          "problems": [
+            { "num": 127, "title": "Rotting Oranges" },
+            { "num": 128, "title": "Word Ladder" },
+            { "num": 129, "title": "Number of Provinces" },
+            { "num": 130, "title": "Number of Enclaves" }
+          ]
+        },
+        {
+          "name": "Detect Cycle in Undirected/Directed Graph",
+          "problems": [
+            { "num": 131, "title": "Detect Cycle in an Undirected Graph" },
+            { "num": 132, "title": "Detect Cycle in a Directed Graph" },
+            { "num": 133, "title": "Course Schedule" },
+            { "num": 134, "title": "Course Schedule II" },
+            { "num": 135, "title": "Find Eventual Safe States" },
+            { "num": 136, "title": "Alien Dictionary" }
+          ]
+        },
+        {
+          "name": "Dijkstra's Algorithm (SSSP)",
+          "problems": [
+            { "num": 137, "title": "Network Delay Time" },
+            { "num": 138, "title": "Shortest Path in Binary Matrix" },
+            { "num": 139, "title": "Path With Minimum Effort" },
+            { "num": 140, "title": "Cheapest Flights Within K Stops" }
+          ]
+        },
+        {
+          "name": "Prim's & Kruskal's (MST)",
+          "problems": [
+            { "num": 141, "title": "Min Cost to Connect All Points" },
+            { "num": 142, "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree" },
+            { "num": 143, "title": "Connecting Cities With Minimum Cost" }
+          ]
+        },
+        {
+          "name": "Floyd-Warshall (APSP)",
+          "problems": [
+            { "num": 144, "title": "Course Schedule IV" },
+            { "num": 145, "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance" },
+            { "num": 146, "title": "Number of Ways to Arrive at Destination" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "10 GREEDY",
+      "subtopics": [
+        {
+          "name": "Greedy",
+          "problems": [
+            { "num": 147, "title": "Non-overlapping Intervals" },
+            { "num": 148, "title": "Minimum Platforms" },
+            { "num": 149, "title": "Maximize Sum Of Array After K Negations" },
+            { "num": 150, "title": "Assign Mice to Holes" },
+            { "num": 151, "title": "Maximum Product of Three Numbers" },
+            { "num": 152, "title": "Bulb Switcher" },
+            { "num": 153, "title": "Candy" },
+            { "num": 154, "title": "Maximum Swap" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "10 DYNAMIC PROGRAMMING",
+      "subtopics": [
+        {
+          "name": "Climbing Stairs",
+          "problems": [
+            { "num": 155, "title": "Climbing Stairs" },
+            { "num": 156, "title": "Decode Ways" },
+            { "num": 157, "title": "Frog Jump" }
+          ]
+        },
+        {
+          "name": "Coin Change (1D DP)",
+          "problems": [
+            { "num": 158, "title": "Coin Change" },
+            { "num": 159, "title": "Minimum Jumps to Reach Home" }
+          ]
+        },
+        {
+          "name": "Buy and Sell Stock",
+          "problems": [
+            { "num": 160, "title": "Best Time to Buy and Sell Stock" },
+            { "num": 161, "title": "Best Time to Buy and Sell Stock II" },
+            { "num": 162, "title": "Best Time to Buy and Sell Stock III" },
+            { "num": 163, "title": "Best Time to Buy and Sell Stock IV" },
+            { "num": 164, "title": "Best Time to Buy and Sell Stock with Cooldown" },
+            { "num": 165, "title": "Best Time to Buy and Sell Stock with Transaction Fee" }
+          ]
+        },
+        {
+          "name": "0/1 Knapsack",
+          "problems": [
+            { "num": 166, "title": "Partition Equal Subset Sum" },
+            { "num": 167, "title": "Ones and Zeroes" }
+          ]
+        },
+        {
+          "name": "Unbounded Knapsack",
+          "problems": [
+            { "num": 168, "title": "Coin Change II" },
+            { "num": 169, "title": "Last Stone Weight II" }
+          ]
+        },
+        {
+          "name": "Longest Common Subsequence (LCS)",
+          "problems": [
+            { "num": 170, "title": "Longest Common Subsequence" },
+            { "num": 171, "title": "Edit Distance" },
+            { "num": 172, "title": "Longest Palindromic Subsequence" },
+            { "num": 173, "title": "Minimum Insertion Steps to Make a String Palindrome" }
+          ]
+        },
+        {
+          "name": "Longest Increasing Subsequence (LIS)",
+          "problems": [
+            { "num": 174, "title": "Longest Increasing Subsequence" },
+            { "num": 175, "title": "Largest Divisible Subset" },
+            { "num": 176, "title": "Longest String Chain" }
+          ]
+        },
+        {
+          "name": "Matrix Chain Multiplication (MCM)",
+          "problems": [
+            { "num": 177, "title": "Minimum Cost to Cut a Stick" },
+            { "num": 178, "title": "Burst Balloons" },
+            { "num": 179, "title": "Parsing a Boolean Expression" },
+            { "num": 180, "title": "Palindrome Partitioning II" }
+          ]
+        },
+        {
+          "name": "DP on Grids and Trees",
+          "problems": [
+            { "num": 181, "title": "Shortest Path Visiting All Nodes" },
+            { "num": 182, "title": "Unique Paths" },
+            { "num": 183, "title": "Unique Paths II" },
+            { "num": 184, "title": "Minimum Path Sum" },
+            { "num": 185, "title": "Russian Doll Envelopes" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "11 MATH",
+      "subtopics": [
+        {
+          "name": "Math",
+          "problems": [
+            { "num": 186, "title": "Find Greatest Common Divisor of Array" },
+            { "num": 187, "title": "Self Dividing Numbers" },
+            { "num": 188, "title": "Number of Good Pairs" },
+            { "num": 189, "title": "Four Divisors" },
+            { "num": 190, "title": "Day of the Week" },
+            { "num": 191, "title": "Subtract the Product and Sum of Digits of an Integer" },
+            { "num": 192, "title": "Count of Matches in Tournament" },
+            { "num": 193, "title": "Max Consecutive Ones" },
+            { "num": 194, "title": "Rectangle Overlap" },
+            { "num": 195, "title": "Excel Sheet Column" },
+            { "num": 196, "title": "Unique Paths" },
+            { "num": 197, "title": "Rectangle Area" },
+            { "num": 198, "title": "Check If Array Pairs Are Divisible by k" },
+            { "num": 199, "title": "Factorial Trailing Zeroes" },
+            { "num": 200, "title": "Nth Magical Number" },
+            { "num": 201, "title": "Permutation Sequence" }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "11 MISCELLANEOUS",
+      "subtopics": [
+        {
+          "name": "Bit Manipulation Tricks",
+          "problems": [
+            { "num": 202, "title": "Single Number" },
+            { "num": 203, "title": "Reverse Bits" },
+            { "num": 204, "title": "Single Number II" },
+            { "num": 205, "title": "Number of 1 Bits" },
+            { "num": 206, "title": "Factorial Trailing Zeroes" },
+            { "num": 207, "title": "Binary Number with Alternating Bits" },
+            { "num": 208, "title": "Number of Even and Odd Bits" }
+          ]
+        },
+        {
+          "name": "Rabin-Karp (Rolling Hash)",
+          "problems": [
+            { "num": 209, "title": "Find the Index of the First Occurrence in a String" },
+            { "num": 210, "title": "Repeated DNA Sequences" },
+            { "num": 211, "title": "Longest Duplicate Substring" }
+          ]
+        }
+      ]
+    }
+  ]
+}

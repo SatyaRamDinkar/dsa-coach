@@ -1,0 +1,25 @@
+{
+  "0001-two-sum": [
+    { "nums": [2, 7, 11, 15], "target": 9, "expected": [0, 1] },
+    { "nums": [3, 2, 4], "target": 6, "expected": [1, 2] },
+    { "nums": [3, 3], "target": 6, "expected": [0, 1] },
+    { "nums": [-1, -2, -3, -4, -5], "target": -8, "expected": [2, 4] },
+    { "nums": [], "target": 0, "expected": [] },
+    { "nums": [5], "target": 5, "expected": [] }
+  ],
+  "0242-valid-anagram": [
+    { "s": "anagram", "t": "nagaram", "expected": true },
+    { "s": "rat", "t": "car", "expected": false },
+    { "s": "", "t": "", "expected": true },
+    { "s": "a", "t": "a", "expected": true },
+    { "s": "ab", "t": "a", "expected": false }
+  ],
+  "0217-contains-duplicate": [
+    { "nums": [1, 2, 3, 1], "expected": true },
+    { "nums": [1, 2, 3, 4], "expected": false },
+    { "nums": [1, 1, 1, 3, 3, 4, 3, 2, 4, 2], "expected": true },
+    { "nums": [], "expected": false },
+    { "nums": [42], "expected": false },
+    { "nums": [-5, 0, -5], "expected": true }
+  ]
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson — DSA Coach</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">DC</span>
+        <span>DSA Coach</span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">All Problems</a>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode">
+          Dark Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-box" class="card error-box hidden">
+      <h2>Lesson not found</h2>
+      <p id="error-text">We could not find that problem id.</p>
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+    </div>
+
+    <div id="lesson-root" class="hidden">
+      <section class="lesson-header card">
+        <div class="lesson-meta-row">
+          <span id="lesson-number" class="pill pill-number">#0001</span>
+          <span id="lesson-difficulty" class="pill pill-easy">Easy</span>
+          <span id="lesson-topic" class="pill pill-topic">Topic</span>
+          <button id="mark-done-btn" class="btn btn-success mark-done-btn" type="button">
+            Mark as done
+          </button>
+        </div>
+        <h1 id="lesson-title">Problem Title</h1>
+        <p id="lesson-statement" class="lesson-statement"></p>
+        <div class="intuition-box">
+          <strong>One-line intuition:</strong>
+          <span id="lesson-intuition"></span>
+        </div>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <h3>Examples</h3>
+            <ul id="lesson-examples" class="clean-list"></ul>
+          </div>
+          <div class="mini-card">
+            <h3>Rules (Constraints)</h3>
+            <ul id="lesson-constraints" class="clean-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Lesson sections">
+        <button class="tab active" data-tab="brute" role="tab" type="button">Brute Force</button>
+        <button class="tab" data-tab="better" role="tab" type="button">Better</button>
+        <button class="tab" data-tab="optimal" role="tab" type="button">Optimal</button>
+        <button class="tab" data-tab="java" role="tab" type="button">Java</button>
+        <button class="tab" data-tab="python" role="tab" type="button">Python</button>
+        <button class="tab" data-tab="quiz" role="tab" type="button">Quiz</button>
+      </nav>
+
+      <section id="tab-content" class="card tab-panel"></section>
+
+      <section class="remember-box">
+        <strong>Remember this:</strong>
+        <span id="lesson-remember"></span>
+      </section>
+
+      <nav class="lesson-nav" aria-label="Previous and next problem">
+        <a id="prev-problem" class="btn btn-ghost hidden" href="#">← Previous Problem</a>
+        <a id="next-problem" class="btn btn-primary hidden" href="#">Next Problem →</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Use left and right arrow keys to step through the visualizer.</p>
+    </div>
+  </footer>
+
+  <script src="js/visualizer.js"></script>
+  <script src="js/lesson.js"></script>
+</body>
+</html>
