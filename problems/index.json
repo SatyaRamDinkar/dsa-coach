@@ -126,7 +126,7 @@
     "slug": "transpose-matrix",
     "section": "01 Arrays",
     "subsection": "2-D Array",
-    "status": "todo",
+    "status": "done",
     "leetcodeNumber": null,
     "practiceLink": null,
     "day": 1
@@ -186,7 +186,7 @@
     "slug": "running-sum-of-1d-array",
     "section": "01 Arrays",
     "subsection": "Prefix Sum",
-    "status": "todo",
+    "status": "done",
     "leetcodeNumber": null,
     "practiceLink": null,
     "day": 1

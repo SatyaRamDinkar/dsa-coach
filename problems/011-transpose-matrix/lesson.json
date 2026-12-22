@@ -1,0 +1,60 @@
+{
+  "title": "Transpose Matrix",
+  "number": 867,
+  "sheetNumber": "011",
+  "section": "01 Arrays",
+  "difficulty": "Easy",
+  "topic": "01 Arrays · 2-D Array",
+  "statement": "Flip a grid over its main diagonal so that rows become columns and columns become rows.",
+  "examples": [
+    "matrix = [[1,2,3],[4,5,6],[7,8,9]] -> [[1,4,7],[2,5,8],[3,6,9]]",
+    "matrix = [[1,2,3],[4,5,6]] -> [[1,4],[2,5],[3,6]]"
+  ],
+  "constraints": ["1 <= rows, cols <= 1000"],
+  "intuition": "Every element at row r, column c moves to row c, column r in the new grid.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Build Column by Column)",
+      "idea": ["Create a new matrix of size cols x rows.", "For each column c, walk down every row r.", "Copy matrix[r][c] into result[c][r]."],
+      "real_life": "You turn a wide bookshelf sideways so every vertical column becomes a horizontal shelf.",
+      "steps": [
+        { "array": [1, 2, 3], "highlight": [0], "found": [], "pointers": [], "caption": "Column 0 starts with 1 -> becomes row 0." },
+        { "array": [1, 4, 7], "highlight": [], "found": [0, 1, 2], "pointers": [], "caption": "Row 0 of result is [1, 4, 7]." }
+      ],
+      "complexity": { "time": "O(m * n).", "space": "O(m * n) for the new grid." },
+      "java": "public int[][] bruteForce(int[][] matrix) {\n    if (matrix == null || matrix.length == 0) return new int[0][0];\n    int m = matrix.length, n = matrix[0].length;\n    int[][] res = new int[n][m];\n    for (int c = 0; c < n; c++) {\n        for (int r = 0; r < m; r++) res[c][r] = matrix[r][c];\n    }\n    return res;\n}",
+      "python": "def bruteForce(self, matrix):\n    if not matrix: return []\n    m, n = len(matrix), len(matrix[0])\n    return [[matrix[r][c] for r in range(m)] for c in range(n)]"
+    },
+    {
+      "key": "better",
+      "label": "Normal (Row-by-Row Copy)",
+      "idea": ["Loop over each row r first.", "For each column c, place matrix[r][c] into result[c][r].", "More cache-friendly when reading rows."],
+      "real_life": "You read a table row by row and write each item into its swapped seat.",
+      "steps": [
+        { "array": [1, 2, 3], "highlight": [0, 1, 2], "found": [], "pointers": [], "caption": "Read row 0 and place at column 0 of result." }
+      ],
+      "complexity": { "time": "O(m * n).", "space": "O(m * n)." },
+      "java": "public int[][] better(int[][] matrix) {\n    if (matrix == null || matrix.length == 0) return new int[0][0];\n    int m = matrix.length, n = matrix[0].length;\n    int[][] res = new int[n][m];\n    for (int r = 0; r < m; r++) {\n        for (int c = 0; c < n; c++) res[c][r] = matrix[r][c];\n    }\n    return res;\n}",
+      "python": "def better(self, matrix):\n    if not matrix: return []\n    m, n = len(matrix), len(matrix[0])\n    res = [[0] * m for _ in range(n)]\n    for r in range(m):\n        for c in range(n): res[c][r] = matrix[r][c]\n    return res"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Single Pass Swap Mapping)",
+      "idea": ["When rows != cols, a new grid of size n x m is required.", "Map res[c][r] = matrix[r][c] in one nested pass.", "Return res."],
+      "real_life": "Every seat ticket (row, col) simply flips to (col, row).",
+      "steps": [
+        { "array": [1, 4, 2, 5], "highlight": [], "found": [0, 1, 2, 3], "pointers": [], "caption": "Every (r, c) maps straight to (c, r)!" }
+      ],
+      "complexity": { "time": "O(m * n) — optimal because every cell must be read.", "space": "O(m * n) for output." },
+      "java": "public int[][] optimal(int[][] matrix) {\n    return better(matrix);\n}",
+      "python": "def optimal(self, matrix):\n    return [list(col) for col in zip(*matrix)] if matrix else []"
+    }
+  ],
+  "quiz": [
+    { "question": "Where does element matrix[r][c] move after transpose?", "options": ["res[r][c]", "res[c][r]", "res[0][0]", "res[r][0]"], "answer": 1, "explanation": "Transpose swaps the row and column indices." },
+    { "question": "If a matrix has 2 rows and 3 columns, what size is its transpose?", "options": ["2 x 3", "3 x 2", "3 x 3", "2 x 2"], "answer": 1, "explanation": "Rows and columns swap sizes." },
+    { "question": "What is the time complexity of transposing an m x n matrix?", "options": ["O(1)", "O(m + n)", "O(m * n)", "O(log n)"], "answer": 2, "explanation": "Every cell must be visited once." }
+  ],
+  "remember": "Remember this: transpose simply swaps (row, col) to (col, row)."
+}
