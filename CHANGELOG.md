@@ -17,3 +17,4 @@
 - Updated `index.html` and `js/app.js` to group cards by section, filter by section/status, show `"X of 204 done"`, and link duplicate entries (`Same as NNN`).
 - Added `NNN-slug` folders and validated `001`, `002`, `003`, `004`, and `006`. Resume from `005`.
 - Added and validated `007` (Self Dividing Numbers). Now **6 of 204** unique problems done.
+- Added and validated `005` (Median of Two Sorted Arrays). Now **7 of 204** unique problems done (`001`–`007` complete). Resume from `008`.

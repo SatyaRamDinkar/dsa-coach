@@ -1,0 +1,104 @@
+{
+  "title": "Median of Two Sorted Arrays",
+  "number": 4,
+  "sheetNumber": "005",
+  "section": "01 Arrays",
+  "difficulty": "Hard",
+  "topic": "01 Arrays · 1-D Array",
+  "statement": "You have two lists of numbers that are already sorted from smallest to biggest. Find the middle value (median) if both lists were combined into one sorted list.",
+  "examples": [
+    "nums1 = [1, 3], nums2 = [2] -> merged [1, 2, 3], median = 2.0",
+    "nums1 = [1, 2], nums2 = [3, 4] -> merged [1, 2, 3, 4], median = (2 + 3) / 2 = 2.5"
+  ],
+  "constraints": [
+    "0 <= nums1.length, nums2.length <= 1000",
+    "1 <= nums1.length + nums2.length <= 2000",
+    "Both arrays are sorted ascending."
+  ],
+  "intuition": "Use binary search to cut both sorted lists into a left half and a right half so every left number is <= every right number.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Merge and Sort)",
+      "idea": [
+        "Put all numbers from both lists into one big list.",
+        "Sort the big list from smallest to biggest.",
+        "If the length is odd, return the middle number.",
+        "If the length is even, return the average of the two middle numbers."
+      ],
+      "real_life": "You dump two sorted stacks of cards into one pile, re-sort everything, and pick the middle card.",
+      "steps": [
+        { "array": [1, 3, 2], "highlight": [0, 1, 2], "found": [], "pointers": [], "caption": "Combine [1, 3] and [2] into [1, 3, 2]." },
+        { "array": [1, 2, 3], "highlight": [], "found": [1], "pointers": [], "caption": "Sort to [1, 2, 3]. Middle value is 2.0!" }
+      ],
+      "complexity": {
+        "time": "O((m+n) log(m+n)) — sorting the merged list takes the most time.",
+        "space": "O(m+n) — extra array holds both lists."
+      },
+      "java": "public double bruteForce(int[] a, int[] b) {\n    int m = a.length, n = b.length;\n    int[] merged = new int[m + n];\n    System.arraycopy(a, 0, merged, 0, m);\n    System.arraycopy(b, 0, merged, m, n);\n    Arrays.sort(merged);\n    int mid = (m + n) / 2;\n    return (m + n) % 2 == 1 ? merged[mid] : (merged[mid - 1] + merged[mid]) / 2.0;\n}",
+      "python": "def bruteForce(self, a, b):\n    merged = sorted(a + b)\n    n = len(merged)\n    mid = n // 2\n    return float(merged[mid]) if n % 2 == 1 else (merged[mid - 1] + merged[mid]) / 2.0"
+    },
+    {
+      "key": "better",
+      "label": "Normal (Two-Pointer Merge)",
+      "idea": [
+        "Since both lists are already sorted, walk through them with two pointers.",
+        "Always pick the smaller front number to build the merged list in order.",
+        "Once merged, read the middle (or average of two middle values)."
+      ],
+      "real_life": "You zip two sorted lines of kids into one single sorted line, then pick the kid in the exact middle.",
+      "steps": [
+        { "array": [1, 2, 3, 4], "highlight": [1, 2], "found": [], "pointers": [], "caption": "Merge in order: [1, 2, 3, 4]. Length is even (4)." },
+        { "array": [1, 2, 3, 4], "highlight": [], "found": [1, 2], "pointers": [], "caption": "Average of index 1 (2) and index 2 (3) is 2.5!" }
+      ],
+      "complexity": {
+        "time": "O(m+n) — walks both arrays once.",
+        "space": "O(m+n) — stores the merged array."
+      },
+      "java": "public double better(int[] a, int[] b) {\n    int m = a.length, n = b.length;\n    int[] merged = new int[m + n];\n    int i = 0, j = 0, k = 0;\n    while (i < m && j < n) merged[k++] = a[i] <= b[j] ? a[i++] : b[j++];\n    while (i < m) merged[k++] = a[i++];\n    while (j < n) merged[k++] = b[j++];\n    int mid = (m + n) / 2;\n    return (m + n) % 2 == 1 ? merged[mid] : (merged[mid - 1] + merged[mid]) / 2.0;\n}",
+      "python": "def better(self, a, b):\n    i = j = 0\n    merged = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]: merged.append(a[i]); i += 1\n        else: merged.append(b[j]); j += 1\n    merged.extend(a[i:]); merged.extend(b[j:])\n    n = len(merged); mid = n // 2\n    return float(merged[mid]) if n % 2 == 1 else (merged[mid - 1] + merged[mid]) / 2.0"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Binary Search Partition)",
+      "idea": [
+        "Always binary search on the shorter array so it is super fast.",
+        "Pick a cut i in the shorter array and cut j in the other so left half has half the elements.",
+        "Check if leftMax1 <= rightMin2 and leftMax2 <= rightMin1.",
+        "When balanced, the median comes straight from those four border numbers!"
+      ],
+      "real_life": "You slide a divider between two sorted bookshelves until everything on the left side is <= everything on the right side.",
+      "steps": [
+        { "array": [1, 2, 3, 4], "highlight": [0, 1], "found": [], "pointers": [], "caption": "Partition left half [1, 2] and right half [3, 4]." },
+        { "array": [1, 2, 3, 4], "highlight": [], "found": [1, 2], "pointers": [], "caption": "max(left)=2 and min(right)=3 -> median = (2+3)/2 = 2.5!" }
+      ],
+      "complexity": {
+        "time": "O(log(min(m, n))) — cuts the shorter array in half every step.",
+        "space": "O(1) — no merged array needed."
+      },
+      "java": "public double optimal(int[] a, int[] b) {\n    if (a.length > b.length) return optimal(b, a);\n    int m = a.length, n = b.length, lo = 0, hi = m;\n    while (lo <= hi) {\n        int i = (lo + hi) / 2, j = (m + n + 1) / 2 - i;\n        int l1 = i == 0 ? Integer.MIN_VALUE : a[i - 1];\n        int r1 = i == m ? Integer.MAX_VALUE : a[i];\n        int l2 = j == 0 ? Integer.MIN_VALUE : b[j - 1];\n        int r2 = j == n ? Integer.MAX_VALUE : b[j];\n        if (l1 <= r2 && l2 <= r1) {\n            if ((m + n) % 2 == 1) return Math.max(l1, l2);\n            return (Math.max(l1, l2) + Math.min(r1, r2)) / 2.0;\n        } else if (l1 > r2) hi = i - 1;\n        else lo = i + 1;\n    }\n    return 0.0;\n}",
+      "python": "def optimal(self, a, b):\n    if len(a) > len(b): a, b = b, a\n    m, n = len(a), len(b)\n    lo, hi = 0, m\n    while lo <= hi:\n        i = (lo + hi) // 2; j = (m + n + 1) // 2 - i\n        l1 = float('-inf') if i == 0 else a[i - 1]\n        r1 = float('inf') if i == m else a[i]\n        l2 = float('-inf') if j == 0 else b[j - 1]\n        r2 = float('inf') if j == n else b[j]\n        if l1 <= r2 and l2 <= r1:\n            if (m + n) % 2 == 1: return float(max(l1, l2))\n            return (max(l1, l2) + min(r1, r2)) / 2.0\n        elif l1 > r2: hi = i - 1\n        else: lo = i + 1\n    return 0.0"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why does the optimal solution binary search on the shorter array?",
+      "options": ["To make the search range as small as possible", "Because the longer array is unsorted", "To use more memory", "To skip odd numbers"],
+      "answer": 0,
+      "explanation": "Searching the shorter array gives O(log(min(m, n))) time and prevents negative index j."
+    },
+    {
+      "question": "If merged length is 4, how is the median computed?",
+      "options": ["First element", "Last element", "Average of the two middle elements", "Sum of all elements"],
+      "answer": 2,
+      "explanation": "Even length means the median is (middleLeft + middleRight) / 2.0."
+    },
+    {
+      "question": "What is the space complexity of the optimal binary search partition?",
+      "options": ["O(m + n)", "O(m * n)", "O(log n)", "O(1)"],
+      "answer": 3,
+      "explanation": "It only tracks a few integer variables and borders."
+    }
+  ],
+  "remember": "Remember this: binary search the cut on the shorter array until left borders <= right borders."
+}
