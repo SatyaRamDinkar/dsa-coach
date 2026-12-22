@@ -1,0 +1,106 @@
+{
+  "title": "Self Dividing Numbers",
+  "number": 728,
+  "sheetNumber": "007",
+  "section": "01 Arrays",
+  "difficulty": "Easy",
+  "topic": "01 Arrays · 1-D Array",
+  "statement": "A self-dividing number can be divided evenly by every single one of its own digits, and it cannot contain the digit 0. Given a range from left to right, return all self-dividing numbers inside that range.",
+  "examples": [
+    "left = 1, right = 22 -> [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 22]",
+    "left = 47, right = 85 -> [48, 55, 66, 77]"
+  ],
+  "constraints": [
+    "1 <= left <= right <= 10,000",
+    "Numbers with digit 0 (like 10, 20, 102) are never self-dividing."
+  ],
+  "intuition": "Peel off each digit using % 10 and / 10; if any digit is 0 or does not divide the number evenly, skip it.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Convert to String and Check Digits)",
+      "idea": [
+        "Loop through every number from left to right.",
+        "Turn the number into text (a String) so you can read each digit.",
+        "Check every digit: if it is '0' or number % digit != 0, it fails.",
+        "If all digits pass, add the number to the answer list."
+      ],
+      "real_life": "You read every house number on a street as text and check if every single digit on the door divides the house number evenly.",
+      "steps": [
+        { "array": [1, 2, 8], "highlight": [0], "found": [], "pointers": [], "caption": "Check 128: digit 1 divides 128 evenly." },
+        { "array": [1, 2, 8], "highlight": [1], "found": [], "pointers": [], "caption": "Digit 2 divides 128 evenly." },
+        { "array": [1, 2, 8], "highlight": [], "found": [0, 1, 2], "pointers": [], "caption": "Digit 8 divides 128 evenly! 128 is self-dividing." }
+      ],
+      "complexity": {
+        "time": "O(R * D) — R is how many numbers in range, D is number of digits.",
+        "space": "O(D) extra — creates a small string for each number."
+      },
+      "java": "public List<Integer> bruteForce(int left, int right) {\n    List<Integer> ans = new ArrayList<>();\n    for (int num = left; num <= right; num++) {\n        String s = String.valueOf(num);\n        boolean ok = true;\n        for (char c : s.toCharArray()) {\n            int d = c - '0';\n            if (d == 0 || num % d != 0) { ok = false; break; }\n        }\n        if (ok) ans.add(num);\n    }\n    return ans;\n}",
+      "python": "def bruteForce(self, left, right):\n    ans = []\n    for num in range(left, right + 1):\n        if all(c != '0' and num % int(c) == 0 for c in str(num)):\n            ans.append(num)\n    return ans"
+    },
+    {
+      "key": "better",
+      "label": "Normal (Skip 0 Using Math Only)",
+      "idea": [
+        "Do not turn the number into a string — use math instead.",
+        "Use copy % 10 to grab the last digit.",
+        "If digit == 0 or num % digit != 0, stop right away.",
+        "Divide copy by 10 to peel off the last digit and repeat."
+      ],
+      "real_life": "You pop digits off the end of a number one by one with zero paper or text needed.",
+      "steps": [
+        { "array": [1, 2, 0], "highlight": [2], "found": [], "pointers": [], "caption": "Last digit of 120 is 0! Immediately reject 120." },
+        { "array": [1, 2, 0], "highlight": [], "found": [], "pointers": [0, 1], "caption": "No need to check 2 or 1 — already invalid!" }
+      ],
+      "complexity": {
+        "time": "O(R * D) — same loop, but no string creation overhead.",
+        "space": "O(1) extra (excluding the output list)."
+      },
+      "java": "public List<Integer> better(int left, int right) {\n    List<Integer> ans = new ArrayList<>();\n    for (int num = left; num <= right; num++) {\n        int copy = num;\n        boolean ok = true;\n        while (copy > 0) {\n            int d = copy % 10;\n            if (d == 0 || num % d != 0) { ok = false; break; }\n            copy /= 10;\n        }\n        if (ok) ans.add(num);\n    }\n    return ans;\n}",
+      "python": "def better(self, left, right):\n    ans = []\n    for num in range(left, right + 1):\n        copy, ok = num, True\n        while copy > 0:\n            d = copy % 10\n            if d == 0 or num % d != 0:\n                ok = False; break\n            copy //= 10\n        if ok: ans.append(num)\n    return ans"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Clean Math Helper + Early Exit)",
+      "idea": [
+        "Write a tiny helper function isSelfDividing(num).",
+        "Handle single-digit numbers (1–9) immediately — they are always true.",
+        "Peel digits with % 10 and / 10, stopping on the very first failure.",
+        "Collect all passing numbers in the answer list."
+      ],
+      "real_life": "A fast bouncer checks each digit at the door and waves away any number the instant a digit fails.",
+      "steps": [
+        { "array": [1, 2, 5, 10, 12], "highlight": [0, 1, 2], "found": [], "pointers": [], "caption": "1, 2, 5 are single digits: always self-dividing!" },
+        { "array": [1, 2, 5, 10, 12], "highlight": [3], "found": [], "pointers": [], "caption": "10 has digit 0: reject immediately." },
+        { "array": [1, 2, 5, 10, 12], "highlight": [], "found": [4], "pointers": [], "caption": "12: 12 % 2 == 0 and 12 % 1 == 0! Keep 12." }
+      ],
+      "complexity": {
+        "time": "O(R * D) — optimal for checking every number in [left, right].",
+        "space": "O(1) extra space (excluding the output list)."
+      },
+      "java": "public List<Integer> optimal(int left, int right) {\n    List<Integer> ans = new ArrayList<>();\n    for (int num = left; num <= right; num++) {\n        if (isSelfDividing(num)) ans.add(num);\n    }\n    return ans;\n}\nprivate boolean isSelfDividing(int num) {\n    if (num > 0 && num < 10) return true;\n    int copy = num;\n    while (copy > 0) {\n        int d = copy % 10;\n        if (d == 0 || num % d != 0) return false;\n        copy /= 10;\n    }\n    return num > 0;\n}",
+      "python": "def optimal(self, left, right):\n    def is_self_dividing(num):\n        if 0 < num < 10: return True\n        copy = num\n        while copy > 0:\n            d = copy % 10\n            if d == 0 or num % d != 0: return False\n            copy //= 10\n        return num > 0\n    return [n for n in range(left, right + 1) if is_self_dividing(n)]"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why can't a self-dividing number contain the digit 0?",
+      "options": ["0 is too big", "You cannot divide any number by 0", "0 is negative", "0 is even"],
+      "answer": 1,
+      "explanation": "Division by zero is undefined in math and programming."
+    },
+    {
+      "question": "Which operator grabs the last digit of a number?",
+      "options": ["num + 10", "num - 10", "num % 10", "num * 10"],
+      "answer": 2,
+      "explanation": "Modulo 10 (% 10) gives the remainder after dividing by 10, which is the last digit."
+    },
+    {
+      "question": "Is 128 a self-dividing number?",
+      "options": ["Yes", "No, because of 8", "No, because of 2", "No, because of 1"],
+      "answer": 0,
+      "explanation": "128 is divisible by 1, 2, and 8 with no remainder."
+    }
+  ],
+  "remember": "Remember this: peel digits with % 10 and / 10, and reject if any digit is 0 or leaves a remainder."
+}
