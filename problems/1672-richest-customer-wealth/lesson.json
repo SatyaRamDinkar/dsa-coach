@@ -1,0 +1,111 @@
+{
+  "title": "Richest Customer Wealth",
+  "number": 1672,
+  "difficulty": "Easy",
+  "topic": "Arrays · 1-D Array",
+  "statement": "You are given a grid where each row belongs to one customer and each number in that row is money in one bank account. Find the total money of the richest customer.",
+  "examples": [
+    "accounts = [[1,2,3],[3,2,1]] -> Output: 6 (both customers have 6).",
+    "accounts = [[1,5],[7,3],[3,5]] -> Output: 10 (customer 2 has 7 + 3 = 10)."
+  ],
+  "constraints": [
+    "There is at least 1 customer and at most 50 customers.",
+    "Each customer has at least 1 bank account and at most 50.",
+    "Every bank balance is between 1 and 100."
+  ],
+  "intuition": "Add up all bank accounts for each customer, and remember the biggest total you see.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Store Every Total, Then Pick Max)",
+      "idea": [
+        "Make an extra list to store each customer's total money.",
+        "For each customer, add all of their bank accounts together.",
+        "Save that total into the extra list.",
+        "Loop through the extra list at the end to find the biggest total."
+      ],
+      "real_life": "You count every friend's piggy banks, write each friend's total on a separate sticky note, and then look through all sticky notes to find the biggest number.",
+      "steps": [
+        { "array": [6, 10, 8], "highlight": [0], "found": [], "pointers": [], "caption": "Customer 0 has 1 + 5 = 6. Save 6 on a sticky note." },
+        { "array": [6, 10, 8], "highlight": [1], "found": [], "pointers": [], "caption": "Customer 1 has 7 + 3 = 10. Save 10 on a sticky note." },
+        { "array": [6, 10, 8], "highlight": [2], "found": [1], "pointers": [], "caption": "Customer 2 has 3 + 5 = 8. Biggest sticky note is 10!" }
+      ],
+      "complexity": {
+        "time": "O(m * n) — we visit every bank balance once, then scan the totals.",
+        "space": "O(m) — we use an extra list of size m (number of customers)."
+      },
+      "java": "public int bruteForce(int[][] accounts) {\n    if (accounts == null || accounts.length == 0) return 0;\n    int[] totals = new int[accounts.length]; // Store each customer's total.\n    for (int i = 0; i < accounts.length; i++) {\n        int sum = 0;\n        for (int money : accounts[i]) sum += money; // Add all banks.\n        totals[i] = sum;\n    }\n    int best = 0;\n    for (int t : totals) {\n        if (t > best) best = t; // Find the biggest total.\n    }\n    return best;\n}",
+      "python": "def bruteForce(self, accounts):\n    if not accounts: return 0\n    totals = []  # Store each customer's total.\n    for row in accounts:\n        totals.append(sum(row))  # Add all banks.\n    return max(totals)  # Find the biggest total."
+    },
+    {
+      "key": "better",
+      "label": "Normal (Track Running Max While Adding)",
+      "idea": [
+        "We do not need to save every customer's total in an extra list.",
+        "Keep just one variable called best (starts at 0).",
+        "Add up one customer's bank accounts at a time.",
+        "If their sum is bigger than best, update best right away."
+      ],
+      "real_life": "You count one friend's coins at a time and only keep the highest score on the chalkboard.",
+      "steps": [
+        { "array": [1, 5], "highlight": [0, 1], "found": [], "pointers": [], "caption": "Customer 0: 1 + 5 = 6. Best becomes 6." },
+        { "array": [7, 3], "highlight": [], "found": [0, 1], "pointers": [], "caption": "Customer 1: 7 + 3 = 10. 10 > 6, so best becomes 10!" },
+        { "array": [3, 5], "highlight": [0, 1], "found": [], "pointers": [], "caption": "Customer 2: 3 + 5 = 8. 8 is not bigger than 10. Return 10." }
+      ],
+      "complexity": {
+        "time": "O(m * n) — we visit every bank balance just once.",
+        "space": "O(1) (tiny) — only two numbers (sum and best) are stored."
+      },
+      "java": "public int better(int[][] accounts) {\n    if (accounts == null || accounts.length == 0) return 0;\n    int best = 0; // Keep only the highest total so far.\n    for (int i = 0; i < accounts.length; i++) {\n        int sum = 0;\n        for (int j = 0; j < accounts[i].length; j++) {\n            sum += accounts[i][j]; // Add current bank account.\n        }\n        if (sum > best) best = sum; // Update best if larger.\n    }\n    return best;\n}",
+      "python": "def better(self, accounts):\n    if not accounts: return 0\n    best = 0  # Keep only the highest total so far.\n    for row in accounts:\n        total = sum(row)\n        if total > best:\n            best = total\n    return best"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Single Pass + Math.max)",
+      "idea": [
+        "Every number must be looked at once because any account could change the winner.",
+        "Loop through each customer and sum their accounts.",
+        "Use Math.max(best, sum) to cleanly update the winner.",
+        "Return best after checking all customers."
+      ],
+      "real_life": "You walk down each row of piggy banks once, keeping the champion's total in your head.",
+      "steps": [
+        { "array": [1, 5, 7, 3, 3, 5], "highlight": [0, 1], "found": [], "pointers": [], "caption": "Row 0: sum = 6, best = Math.max(0, 6) = 6." },
+        { "array": [1, 5, 7, 3, 3, 5], "highlight": [], "found": [2, 3], "pointers": [], "caption": "Row 1: sum = 10, best = Math.max(6, 10) = 10." },
+        { "array": [1, 5, 7, 3, 3, 5], "highlight": [], "found": [2, 3], "pointers": [4, 5], "caption": "Row 2: sum = 8, best = Math.max(10, 8) = 10. Done!" }
+      ],
+      "complexity": {
+        "time": "O(m * n) — optimal because every bank account must be read at least once.",
+        "space": "O(1) — zero extra arrays or lists needed."
+      },
+      "java": "public int optimal(int[][] accounts) {\n    if (accounts == null || accounts.length == 0) return 0;\n    int best = 0; // Richest customer's wealth so far.\n    for (int[] customer : accounts) {\n        int sum = 0;\n        for (int bank : customer) sum += bank; // Sum this customer's banks.\n        best = Math.max(best, sum); // Keep the bigger value.\n    }\n    return best;\n}",
+      "python": "def optimal(self, accounts):\n    if not accounts: return 0\n    return max(sum(customer) for customer in accounts)  # Biggest row sum."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why can't we do faster than O(m * n) time for Richest Customer Wealth?",
+      "options": [
+        "Because Java is slow",
+        "Because we must read every bank balance at least once to be sure",
+        "Because the array is sorted",
+        "Because we need a HashMap"
+      ],
+      "answer": 1,
+      "explanation": "Any unread bank account could hold a huge amount and change the winner."
+    },
+    {
+      "question": "How much extra space does the optimal approach use?",
+      "options": ["O(m * n)", "O(m)", "O(n)", "O(1)"],
+      "answer": 3,
+      "explanation": "It only keeps the current sum and the best total so far."
+    },
+    {
+      "question": "If accounts = [[1, 5], [7, 3], [3, 5]], what is the output?",
+      "options": ["6", "8", "10", "24"],
+      "answer": 2,
+      "explanation": "Customer totals are 6, 10, and 8. The biggest is 10."
+    }
+  ],
+  "remember": "Remember this: add each row's numbers and keep only the biggest sum seen so far."
+}

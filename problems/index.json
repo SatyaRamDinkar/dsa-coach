@@ -25,5 +25,23 @@
     "topic": "Arrays & Hashing",
     "difficulty": "Easy",
     "status": "todo"
+  },
+  {
+    "id": "1672-richest-customer-wealth",
+    "number": 1672,
+    "title": "Richest Customer Wealth",
+    "slug": "richest-customer-wealth",
+    "topic": "Arrays · 1-D Array",
+    "difficulty": "Easy",
+    "status": "todo"
+  },
+  {
+    "id": "1351-count-negative-numbers-in-a-sorted-matrix",
+    "number": 1351,
+    "title": "Count Negative Numbers in a Sorted Matrix",
+    "slug": "count-negative-numbers-in-a-sorted-matrix",
+    "topic": "Arrays · 1-D Array",
+    "difficulty": "Easy",
+    "status": "todo"
   }
 ]

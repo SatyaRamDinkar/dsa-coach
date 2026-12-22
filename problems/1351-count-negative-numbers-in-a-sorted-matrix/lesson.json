@@ -1,0 +1,103 @@
+{
+  "title": "Count Negative Numbers in a Sorted Matrix",
+  "number": 1351,
+  "difficulty": "Easy",
+  "topic": "Arrays · 1-D Array",
+  "statement": "You have a grid of numbers sorted from biggest to smallest in every row AND every column. Count how many numbers are negative (less than 0).",
+  "examples": [
+    "grid = [[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]] -> Output: 8.",
+    "grid = [[3,2],[1,0]] -> Output: 0."
+  ],
+  "constraints": [
+    "Grid has between 1 and 100 rows and columns.",
+    "Numbers are between -100 and 100.",
+    "Every row and every column goes from largest to smallest."
+  ],
+  "intuition": "Start at the top-right corner: if it is negative, everything below it in that column is also negative!",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Check Every Cell)",
+      "idea": [
+        "Loop through every row of the grid.",
+        "Loop through every number in that row.",
+        "If the number is less than 0, add 1 to count.",
+        "Return count at the end."
+      ],
+      "real_life": "You check every single seat in a movie theater one by one to count who is wearing a red hat.",
+      "steps": [
+        { "array": [4, 3, 2, -1], "highlight": [0, 1, 2], "found": [], "pointers": [], "caption": "Check 4, 3, 2: not negative." },
+        { "array": [4, 3, 2, -1], "highlight": [], "found": [3], "pointers": [], "caption": "Check -1: negative! count = 1." }
+      ],
+      "complexity": {
+        "time": "O(m * n) — checks every cell in the grid.",
+        "space": "O(1) — only uses one counter variable."
+      },
+      "java": "public int bruteForce(int[][] grid) {\n    if (grid == null || grid.length == 0) return 0;\n    int count = 0;\n    for (int[] row : grid) {\n        for (int num : row) {\n            if (num < 0) count++; // Count every negative number.\n        }\n    }\n    return count;\n}",
+      "python": "def bruteForce(self, grid):\n    if not grid: return 0\n    count = 0\n    for row in grid:\n        for num in row:\n            if num < 0: count += 1\n    return count"
+    },
+    {
+      "key": "better",
+      "label": "Normal (Binary Search Each Row)",
+      "idea": [
+        "Each row is already sorted from biggest to smallest.",
+        "Use binary search (cutting the search in half each step) to find the first negative number in each row.",
+        "Everything to the right of it in that row is also negative.",
+        "Add (row.length - firstNegativeIndex) to count."
+      ],
+      "real_life": "In a row of sorted test scores, you open straight to the middle to quickly find where the failing scores start.",
+      "steps": [
+        { "array": [4, 3, 2, -1], "highlight": [2], "found": [], "pointers": [0, 3], "caption": "Middle is 2 (not negative). Look in the right half." },
+        { "array": [4, 3, 2, -1], "highlight": [], "found": [3], "pointers": [], "caption": "First negative is at index 3. Add 4 - 3 = 1 to count." }
+      ],
+      "complexity": {
+        "time": "O(m log n) — binary search on each of the m rows.",
+        "space": "O(1) — only a few index variables."
+      },
+      "java": "public int better(int[][] grid) {\n    if (grid == null || grid.length == 0) return 0;\n    int count = 0;\n    for (int[] row : grid) {\n        int lo = 0, hi = row.length;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (row[mid] < 0) hi = mid; else lo = mid + 1;\n        }\n        count += row.length - lo; // Everything from lo to end is negative.\n    }\n    return count;\n}",
+      "python": "def better(self, grid):\n    if not grid: return 0\n    count = 0\n    for row in grid:\n        lo, hi = 0, len(row)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if row[mid] < 0: hi = mid\n            else: lo = mid + 1\n        count += len(row) - lo\n    return count"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Staircase Walk from Top-Right)",
+      "idea": [
+        "Start at the top-right corner (row = 0, col = last column).",
+        "If grid[row][col] is negative, ALL numbers below it in this column are negative too!",
+        "So add (rows - row) to count and move left (col--).",
+        "If it is 0 or positive, move down (row++)."
+      ],
+      "real_life": "You walk down a staircase separating positive and negative numbers without ever checking the whole room.",
+      "steps": [
+        { "array": [4, 3, 2, -1], "highlight": [], "found": [3], "pointers": [], "caption": "Start top-right: -1 < 0! Add all remaining rows in this column, move left." },
+        { "array": [4, 3, 2, -1], "highlight": [2], "found": [], "pointers": [], "caption": "Now at 2 >= 0! Move down to the next row." }
+      ],
+      "complexity": {
+        "time": "O(m + n) (super fast) — at most m steps down and n steps left.",
+        "space": "O(1) — only row, col, and count."
+      },
+      "java": "public int optimal(int[][] grid) {\n    if (grid == null || grid.length == 0) return 0;\n    int rows = grid.length, cols = grid[0].length;\n    int r = 0, c = cols - 1, count = 0;\n    while (r < rows && c >= 0) {\n        if (grid[r][c] < 0) {\n            count += (rows - r); // Everything below is negative.\n            c--; // Move left.\n        } else {\n            r++; // Move down.\n        }\n    }\n    return count;\n}",
+      "python": "def optimal(self, grid):\n    if not grid: return 0\n    rows, cols = len(grid), len(grid[0])\n    r, c, count = 0, cols - 1, 0\n    while r < rows and c >= 0:\n        if grid[r][c] < 0:\n            count += (rows - r)\n            c -= 1\n        else:\n            r += 1\n    return count"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Where does the optimal staircase walk start?",
+      "options": ["Top-left", "Top-right", "Middle", "Bottom-right"],
+      "answer": 1,
+      "explanation": "From the top-right corner, we can either eliminate a whole column (left) or a whole row (down)."
+    },
+    {
+      "question": "When grid[r][c] is negative in the optimal solution, what do we do?",
+      "options": ["Add (rows - r) and move left", "Move right", "Restart from row 0", "Add 1 and move down"],
+      "answer": 0,
+      "explanation": "Because columns are sorted descending, every value below (r, c) is also negative."
+    },
+    {
+      "question": "What is the time complexity of the optimal approach?",
+      "options": ["O(m * n)", "O(m log n)", "O(m + n)", "O(1)"],
+      "answer": 2,
+      "explanation": "We move either down (at most m times) or left (at most n times)."
+    }
+  ],
+  "remember": "Remember this: start top-right — negative means count the whole column below and step left."
+}

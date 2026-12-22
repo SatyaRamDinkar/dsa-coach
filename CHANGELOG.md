@@ -11,3 +11,4 @@
 - Updated `progress.md` and `README.md`.
 - Saved **Sripriya - DSA file (NeetCode)** (01. Arrays → 1-D Arrays, 8 problems from 20-12-2026 and 21-12-2026) to `problems/sripriya-dsa-list.json` and `progress.md`.
 - Imported the complete **DSA Sheet by Bosscoder Academy** (**211 problems**, 11 sections) into `problems/bosscoder-211.json`. Set **Java** as the default explanation language.
+- Added full tested lessons for **#1672 Richest Customer Wealth** and **#1351 Count Negative Numbers in a Sorted Matrix** (now 5 complete interactive lessons live on the website).
