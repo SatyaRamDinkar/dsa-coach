@@ -18,3 +18,4 @@
 - Added `NNN-slug` folders and validated `001`, `002`, `003`, `004`, and `006`. Resume from `005`.
 - Added and validated `007` (Self Dividing Numbers). Now **6 of 204** unique problems done.
 - Added and validated `005` (Median of Two Sorted Arrays). Now **7 of 204** unique problems done (`001`–`007` complete). Resume from `008`.
+- Added and validated `008` (Inversion of Array) and `014` (Pascal's Triangle). Now **9 of 204** unique problems done. Resume from `009`.

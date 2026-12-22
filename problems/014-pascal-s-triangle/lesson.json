@@ -1,0 +1,61 @@
+{
+  "title": "Pascal's Triangle",
+  "number": 118,
+  "sheetNumber": "014",
+  "section": "01 Arrays",
+  "difficulty": "Easy",
+  "topic": "01 Arrays · 2-D Array",
+  "statement": "Build the first numRows rows of Pascal's Triangle. Every row starts and ends with 1, and each inner number is the sum of the two numbers right above it.",
+  "examples": [
+    "numRows = 5 -> [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]",
+    "numRows = 1 -> [[1]]"
+  ],
+  "constraints": ["1 <= numRows <= 30"],
+  "intuition": "Each new row starts with 1, adds adjacent pairs from the row above, and ends with 1.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Build Row by Row)",
+      "idea": ["Create row 0 as [1].", "For each new row, put 1 at the start.", "Each middle item = prev[j-1] + prev[j].", "Put 1 at the end."],
+      "real_life": "Stack blocks into a pyramid where every new block holds the total of the two blocks directly underneath it.",
+      "steps": [
+        { "array": [1], "highlight": [0], "found": [], "pointers": [], "caption": "Row 0: [1]." },
+        { "array": [1, 1], "highlight": [0, 1], "found": [], "pointers": [], "caption": "Row 1: [1, 1]." },
+        { "array": [1, 2, 1], "highlight": [], "found": [1], "pointers": [], "caption": "Row 2: 1 + 1 = 2 in the middle -> [1, 2, 1]." }
+      ],
+      "complexity": { "time": "O(numRows^2).", "space": "O(numRows^2) for the triangle." },
+      "java": "public List<List<Integer>> bruteForce(int numRows) {\n    List<List<Integer>> tri = new ArrayList<>();\n    for (int i = 0; i < numRows; i++) {\n        List<Integer> row = new ArrayList<>();\n        for (int j = 0; j <= i; j++) {\n            if (j == 0 || j == i) row.add(1);\n            else row.add(tri.get(i - 1).get(j - 1) + tri.get(i - 1).get(j));\n        }\n        tri.add(row);\n    }\n    return tri;\n}",
+      "python": "def bruteForce(self, numRows):\n    tri = []\n    for i in range(numRows):\n        row = [1] * (i + 1)\n        for j in range(1, i):\n            row[j] = tri[i - 1][j - 1] + tri[i - 1][j]\n        tri.append(row)\n    return tri"
+    },
+    {
+      "key": "better",
+      "label": "Normal (Reuse Previous Row)",
+      "idea": ["Keep a reference to the previous row.", "Fill inner elements directly.", "Append the new row to the triangle."],
+      "real_life": "Copy the edges of the previous row and add neighbors inside.",
+      "steps": [
+        { "array": [1, 3, 3, 1], "highlight": [1, 2], "found": [], "pointers": [], "caption": "Row 3: [1, 3, 3, 1]." }
+      ],
+      "complexity": { "time": "O(numRows^2).", "space": "O(numRows^2)." },
+      "java": "public List<List<Integer>> better(int numRows) { return optimal(numRows); }",
+      "python": "def better(self, numRows): return self.optimal(numRows)"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (DP Row Construction)",
+      "idea": ["Each row depends only on the previous row.", "Build each row in a single inner loop.", "Return the complete triangle."],
+      "real_life": "A clean assembly line where each row is built from the row right above it.",
+      "steps": [
+        { "array": [1, 4, 6, 4, 1], "highlight": [], "found": [0, 1, 2, 3, 4], "pointers": [], "caption": "Row 4: [1, 4, 6, 4, 1]." }
+      ],
+      "complexity": { "time": "O(numRows^2) — optimal because output itself has that many items.", "space": "O(numRows^2) for output." },
+      "java": "public List<List<Integer>> optimal(int numRows) {\n    List<List<Integer>> tri = new ArrayList<>();\n    for (int i = 0; i < numRows; i++) {\n        List<Integer> row = new ArrayList<>(i + 1);\n        for (int j = 0; j <= i; j++) {\n            if (j == 0 || j == i) row.add(1);\n            else row.add(tri.get(i - 1).get(j - 1) + tri.get(i - 1).get(j));\n        }\n        tri.add(row);\n    }\n    return tri;\n}",
+      "python": "def optimal(self, numRows):\n    tri = []\n    for i in range(numRows):\n        row = [1] * (i + 1)\n        for j in range(1, i):\n            row[j] = tri[i - 1][j - 1] + tri[i - 1][j]\n        tri.append(row)\n    return tri"
+    }
+  ],
+  "quiz": [
+    { "question": "What are the first and last numbers of every row in Pascal's Triangle?", "options": ["0", "1", "2", "row index"], "answer": 1, "explanation": "Every row starts and ends with 1." },
+    { "question": "How is each inner number calculated?", "options": ["Sum of the two numbers above it", "Product of row and col", "Always 2", "Previous number + 1"], "answer": 0, "explanation": "tri[i][j] = tri[i-1][j-1] + tri[i-1][j]." },
+    { "question": "What is row 2 of Pascal's Triangle?", "options": ["[1, 1]", "[1, 2, 1]", "[1, 3, 3, 1]", "[1]"], "answer": 1, "explanation": "Row 0 is [1], row 1 is [1,1], row 2 is [1,2,1]." }
+  ],
+  "remember": "Remember this: edges are 1, and every middle box is the sum of the two boxes right above it."
+}
