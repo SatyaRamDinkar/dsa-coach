@@ -12,3 +12,7 @@
 - Saved **Sripriya - DSA file (NeetCode)** (01. Arrays → 1-D Arrays, 8 problems from 20-12-2026 and 21-12-2026) to `problems/sripriya-dsa-list.json` and `progress.md`.
 - Imported the complete **DSA Sheet by Bosscoder Academy** (**211 problems**, 11 sections) into `problems/bosscoder-211.json`. Set **Java** as the default explanation language.
 - Added full tested lessons for **#1672 Richest Customer Wealth** and **#1351 Count Negative Numbers in a Sorted Matrix** (now 5 complete interactive lessons live on the website).
+- Saved `bosscoder-sheet.md` as the single source of truth (211 entries -> **204 unique problems** + 7 duplicates).
+- Generated `problems/index.json` (204 unique problems) and `problems/duplicates.json` (7 duplicates).
+- Updated `index.html` and `js/app.js` to group cards by section, filter by section/status, show `"X of 204 done"`, and link duplicate entries (`Same as NNN`).
+- Added `NNN-slug` folders and validated `001`, `002`, `003`, `004`, and `006`. Resume from `005`.

@@ -34,94 +34,51 @@
     }
   }
 
-  function slugify(text) {
-    return String(text || "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  }
-
-  function difficultyClass(diff) {
-    if (diff === "Easy") return "pill-easy";
-    if (diff === "Medium") return "pill-medium";
-    return "pill-hard";
-  }
-
-  async function loadAllProblems() {
-    const indexRes = await fetch("problems/index.json");
-    const readyLessons = indexRes.ok ? await indexRes.json() : [];
-    const readyByTitle = new Map();
-    readyLessons.forEach(function (item) {
-      readyByTitle.set(String(item.title).toLowerCase(), item);
-    });
-
-    const sheetRes = await fetch("problems/bosscoder-211.json");
-    if (!sheetRes.ok) {
-      return readyLessons.map(function (item) {
-        return Object.assign({ hasLesson: true }, item);
-      });
-    }
-
-    const sheet = await sheetRes.json();
-    const combined = [];
-    const seenReadyIds = new Set();
-
-    (sheet.topics || []).forEach(function (topicObj) {
-      (topicObj.subtopics || []).forEach(function (sub) {
-        (sub.problems || []).forEach(function (p) {
-          const match = readyByTitle.get(String(p.title).toLowerCase());
-          if (match) {
-            seenReadyIds.add(match.id);
-            combined.push({
-              id: match.id,
-              number: p.num,
-              title: p.title,
-              topic: topicObj.topic + " · " + sub.name,
-              difficulty: match.difficulty || "Easy",
-              hasLesson: true
-            });
-          } else {
-            combined.push({
-              id: String(p.num).padStart(4, "0") + "-" + slugify(p.title),
-              number: p.num,
-              title: p.title,
-              topic: topicObj.topic + " · " + sub.name,
-              difficulty: "Medium",
-              hasLesson: false
-            });
-          }
-        });
-      });
-    });
-
-    readyLessons.forEach(function (item) {
-      if (!seenReadyIds.has(item.id)) {
-        combined.push(Object.assign({ hasLesson: true }, item));
-      }
-    });
-
-    return combined;
-  }
-
   async function init() {
     initTheme();
 
     const grid = document.getElementById("problem-grid");
     const emptyState = document.getElementById("empty-state");
     const searchInput = document.getElementById("search-input");
-    const diffFilter = document.getElementById("difficulty-filter");
+    const sectionFilter = document.getElementById("section-filter");
     const statusFilter = document.getElementById("status-filter");
     const progressLabel = document.getElementById("progress-label");
     const progressPercent = document.getElementById("progress-percent");
     const progressFill = document.getElementById("progress-fill");
 
     let problems = [];
+    let duplicates = [];
     try {
-      problems = await loadAllProblems();
+      const res = await fetch("problems/index.json");
+      if (!res.ok) throw new Error("Failed to load problems/index.json");
+      problems = await res.json();
+
+      const dupRes = await fetch("problems/duplicates.json");
+      if (dupRes.ok) {
+        duplicates = await dupRes.json();
+      }
     } catch (err) {
-      emptyState.textContent = "Could not load problem list. Open this site with a local server (for example: python -m http.server 8000).";
+      emptyState.textContent = "Could not load problem list. Open this site with: python -m http.server 8000";
       emptyState.classList.remove("hidden");
       return;
+    }
+
+    const byNum = new Map();
+    const sections = [];
+    problems.forEach(function (p) {
+      byNum.set(p.sheetNumber, p);
+      if (sections.indexOf(p.section) === -1) {
+        sections.push(p.section);
+      }
+    });
+
+    if (sectionFilter) {
+      sections.forEach(function (sec) {
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = sec;
+        sectionFilter.appendChild(opt);
+      });
     }
 
     function updateProgress() {
@@ -131,86 +88,131 @@
         return doneSet.has(p.id);
       }).length;
       const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
-      progressLabel.textContent = doneCount + " of " + total + " problems done";
+      progressLabel.textContent = doneCount + " of " + total + " done";
       progressPercent.textContent = pct + "%";
       progressFill.style.width = pct + "%";
+    }
+
+    function buildCard(entry) {
+      const isDup = Boolean(entry.duplicateOf);
+      const target = isDup ? byNum.get(entry.duplicateOf) : entry;
+      const targetId = target ? target.id : "";
+      const doneSet = getDoneSet();
+      const isDone = target ? doneSet.has(target.id) : false;
+      const isBuilt = target && target.status === "done";
+
+      const card = document.createElement(targetId && (isBuilt || isDup) ? "a" : "div");
+      card.className = "problem-card";
+      if (targetId && (isBuilt || isDup)) {
+        card.href = "lesson.html?id=" + encodeURIComponent(targetId);
+      }
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const num = document.createElement("span");
+      num.className = "pill pill-number";
+      num.textContent = entry.sheetNumber;
+
+      const badge = document.createElement("span");
+      if (isDup) {
+        badge.className = "pill pill-topic";
+        badge.textContent = "Same as " + entry.duplicateOf;
+      } else {
+        badge.className = "pill " + (isBuilt ? "pill-easy" : "pill-todo");
+        badge.textContent = isBuilt ? "Lesson Ready" : "Coming Soon";
+      }
+
+      top.appendChild(num);
+      top.appendChild(badge);
+
+      const title = document.createElement("h3");
+      title.className = "card-title";
+      title.textContent = entry.title;
+
+      const sub = document.createElement("div");
+      sub.className = "card-topic";
+      sub.textContent = entry.subsection ? entry.section + " · " + entry.subsection : entry.section;
+
+      const statusBadge = document.createElement("span");
+      statusBadge.className = "pill " + (isDone ? "pill-done" : "pill-todo");
+      statusBadge.textContent = isDup
+        ? "Open " + entry.duplicateOf
+        : (isDone ? "Done" : (isBuilt ? "Not done · Open" : "Next batch"));
+
+      card.appendChild(top);
+      card.appendChild(title);
+      card.appendChild(sub);
+      card.appendChild(statusBadge);
+      return card;
     }
 
     function render() {
       const doneSet = getDoneSet();
       const query = (searchInput.value || "").trim().toLowerCase();
-      const diff = diffFilter.value;
-      const status = statusFilter.value;
+      const sec = sectionFilter ? sectionFilter.value : "all";
+      const status = statusFilter ? statusFilter.value : "all";
 
-      const filtered = problems.filter(function (p) {
-        const isDone = doneSet.has(p.id);
+      const allEntries = problems.concat(duplicates).sort(function (a, b) {
+        return Number(a.sheetNumber) - Number(b.sheetNumber);
+      });
+
+      const filtered = allEntries.filter(function (entry) {
+        const isDup = Boolean(entry.duplicateOf);
+        const target = isDup ? byNum.get(entry.duplicateOf) : entry;
+        const isDone = target ? doneSet.has(target.id) : false;
+
         const matchesQuery =
           !query ||
-          String(p.number).toLowerCase().indexOf(query) !== -1 ||
-          String(p.title).toLowerCase().indexOf(query) !== -1 ||
-          String(p.topic || "").toLowerCase().indexOf(query) !== -1;
-        const matchesDiff = diff === "all" || p.difficulty === diff;
+          entry.sheetNumber.indexOf(query) !== -1 ||
+          entry.title.toLowerCase().indexOf(query) !== -1 ||
+          entry.section.toLowerCase().indexOf(query) !== -1;
+        const matchesSec = sec === "all" || entry.section === sec;
         const matchesStatus =
           status === "all" ||
           (status === "done" && isDone) ||
           (status === "todo" && !isDone);
-        return matchesQuery && matchesDiff && matchesStatus;
+        return matchesQuery && matchesSec && matchesStatus;
       });
 
       grid.innerHTML = "";
+      grid.className = "";
       if (filtered.length === 0) {
         emptyState.classList.remove("hidden");
         return;
       }
       emptyState.classList.add("hidden");
 
-      filtered.forEach(function (p) {
-        const isDone = doneSet.has(p.id);
-        const card = document.createElement(p.hasLesson ? "a" : "div");
-        card.className = "problem-card";
-        if (p.hasLesson) {
-          card.href = "lesson.html?id=" + encodeURIComponent(p.id);
+      const grouped = new Map();
+      filtered.forEach(function (entry) {
+        if (!grouped.has(entry.section)) {
+          grouped.set(entry.section, []);
         }
+        grouped.get(entry.section).push(entry);
+      });
 
-        const top = document.createElement("div");
-        top.className = "card-top";
+      grouped.forEach(function (items, secName) {
+        const secWrap = document.createElement("div");
+        secWrap.style.marginBottom = "28px";
 
-        const num = document.createElement("span");
-        num.className = "pill pill-number";
-        num.textContent = "#" + String(p.number).padStart(3, "0");
+        const heading = document.createElement("h2");
+        heading.textContent = secName;
+        heading.style.margin = "8px 0 14px";
+        secWrap.appendChild(heading);
 
-        const badge = document.createElement("span");
-        badge.className = "pill " + (p.hasLesson ? difficultyClass(p.difficulty) : "pill-todo");
-        badge.textContent = p.hasLesson ? "Lesson Ready" : "Queued";
-
-        top.appendChild(num);
-        top.appendChild(badge);
-
-        const title = document.createElement("h2");
-        title.className = "card-title";
-        title.textContent = p.title;
-
-        const topic = document.createElement("div");
-        topic.className = "card-topic";
-        topic.textContent = p.topic || "";
-
-        const statusBadge = document.createElement("span");
-        statusBadge.className = "pill " + (isDone ? "pill-done" : "pill-todo");
-        statusBadge.textContent = isDone
-          ? "Done"
-          : (p.hasLesson ? "Not done · Click to open" : "Ask in chat to build");
-
-        card.appendChild(top);
-        card.appendChild(title);
-        card.appendChild(topic);
-        card.appendChild(statusBadge);
-        grid.appendChild(card);
+        const secGrid = document.createElement("div");
+        secGrid.className = "problem-grid";
+        items.forEach(function (entry) {
+          secGrid.appendChild(buildCard(entry));
+        });
+        secWrap.appendChild(secGrid);
+        grid.appendChild(secWrap);
       });
     }
 
     searchInput.addEventListener("input", render);
-    diffFilter.addEventListener("change", render);
-    statusFilter.addEventListener("change", render);
+    if (sectionFilter) sectionFilter.addEventListener("change", render);
+    if (statusFilter) statusFilter.addEventListener("change", render);
 
     updateProgress();
     render();

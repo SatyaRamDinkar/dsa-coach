@@ -1,0 +1,101 @@
+{
+  "title": "Find Greatest Common Divisor of Array",
+  "number": 1979,
+  "sheetNumber": "006",
+  "section": "01 Arrays",
+  "difficulty": "Easy",
+  "topic": "01 Arrays · 1-D Array",
+  "statement": "Find the smallest number and the biggest number in the list. Then return the largest whole number that divides both of them evenly (their GCD — Greatest Common Divisor).",
+  "examples": [
+    "nums = [2, 5, 6, 9, 10] -> min is 2, max is 10 -> GCD is 2.",
+    "nums = [7, 5, 6, 8, 3] -> min is 3, max is 8 -> GCD is 1."
+  ],
+  "constraints": [
+    "2 <= nums.length <= 1000",
+    "1 <= nums[i] <= 1000"
+  ],
+  "intuition": "First find min and max in one pass, then use the Euclidean remainder trick to get their GCD.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Try Every Number from min Down to 1)",
+      "idea": [
+        "Find the smallest (mn) and biggest (mx) number in the list.",
+        "Start checking d = mn down to 1.",
+        "The first d that divides both mn and mx with remainder 0 is the answer."
+      ],
+      "real_life": "You want to split 6 apples and 10 oranges into equal bags. You try 6, 5, 4, 3, 2 bags until both split evenly (2!).",
+      "steps": [
+        { "array": [2, 5, 6, 9, 10], "highlight": [0, 4], "found": [], "pointers": [], "caption": "Find min = 2 and max = 10." },
+        { "array": [2, 5, 6, 9, 10], "highlight": [], "found": [0, 4], "pointers": [], "caption": "Try d = 2: 2 % 2 == 0 and 10 % 2 == 0! Return 2." }
+      ],
+      "complexity": {
+        "time": "O(n + min(nums)) — scans array then counts down from min.",
+        "space": "O(1) — just a few integers."
+      },
+      "java": "public int bruteForce(int[] nums) {\n    if (nums == null || nums.length == 0) return 0;\n    int mn = nums[0], mx = nums[0];\n    for (int x : nums) { mn = Math.min(mn, x); mx = Math.max(mx, x); }\n    for (int d = mn; d >= 1; d--) {\n        if (mn % d == 0 && mx % d == 0) return d;\n    }\n    return 1;\n}",
+      "python": "def bruteForce(self, nums):\n    if not nums: return 0\n    mn, mx = min(nums), max(nums)\n    for d in range(mn, 0, -1):\n        if mn % d == 0 and mx % d == 0: return d\n    return 1"
+    },
+    {
+      "key": "better",
+      "label": "Normal (Sort to Get min and max + GCD)",
+      "idea": [
+        "Sort a copy of the list.",
+        "min is the first element, max is the last element.",
+        "Run the Euclidean GCD loop on (min, max)."
+      ],
+      "real_life": "You line up all toys by height to easily grab the shortest and tallest, then find their common step size.",
+      "steps": [
+        { "array": [2, 5, 6, 9, 10], "highlight": [0, 4], "found": [], "pointers": [], "caption": "Sorted! First is 2 (min), last is 10 (max)." },
+        { "array": [2, 5, 6, 9, 10], "highlight": [], "found": [0, 4], "pointers": [], "caption": "gcd(2, 10) -> gcd(10, 2) -> gcd(2, 0) = 2." }
+      ],
+      "complexity": {
+        "time": "O(n log n) — sorting takes most of the time.",
+        "space": "O(n) — copy for sorting."
+      },
+      "java": "public int better(int[] nums) {\n    if (nums == null || nums.length == 0) return 0;\n    int[] a = nums.clone();\n    Arrays.sort(a);\n    int x = a[0], y = a[a.length - 1];\n    while (y != 0) { int t = x % y; x = y; y = t; }\n    return x;\n}",
+      "python": "def better(self, nums):\n    if not nums: return 0\n    a = sorted(nums)\n    x, y = a[0], a[-1]\n    while y: x, y = y, x % y\n    return x"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (One Pass min/max + Euclidean GCD)",
+      "idea": [
+        "Find min and max in one single pass without sorting.",
+        "Use Euclidean algorithm: replace (a, b) with (b, a % b) until b is 0.",
+        "Return a — that is the exact GCD!"
+      ],
+      "real_life": "Instead of testing every divisor, keep taking the leftover (remainder) until nothing is left over.",
+      "steps": [
+        { "array": [7, 5, 6, 8, 3], "highlight": [3, 4], "found": [], "pointers": [], "caption": "One pass finds min = 3, max = 8." },
+        { "array": [7, 5, 6, 8, 3], "highlight": [], "found": [4], "pointers": [], "caption": "gcd(3, 8) -> (8, 3) -> (3, 2) -> (2, 1) -> (1, 0) = 1!" }
+      ],
+      "complexity": {
+        "time": "O(n + log(min)) — single scan plus super fast GCD.",
+        "space": "O(1) — zero extra arrays."
+      },
+      "java": "public int optimal(int[] nums) {\n    if (nums == null || nums.length == 0) return 0;\n    int mn = nums[0], mx = nums[0];\n    for (int v : nums) { mn = Math.min(mn, v); mx = Math.max(mx, v); }\n    while (mx != 0) { int t = mn % mx; mn = mx; mx = t; }\n    return mn;\n}",
+      "python": "def optimal(self, nums):\n    if not nums: return 0\n    mn, mx = min(nums), max(nums)\n    while mx: mn, mx = mx, mn % mx\n    return mn"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which two numbers do we need to compute the GCD of?",
+      "options": ["First and last", "Smallest and largest", "Two middle numbers", "Sum and length"],
+      "answer": 1,
+      "explanation": "The problem asks for GCD(min(nums), max(nums))."
+    },
+    {
+      "question": "What algorithm computes GCD super fast?",
+      "options": ["Bubble Sort", "Binary Search", "Euclidean algorithm (remainders)", "Two Sum"],
+      "answer": 2,
+      "explanation": "Replacing (a, b) with (b, a % b) finds GCD in O(log n) steps."
+    },
+    {
+      "question": "If min = 2 and max = 10, what is their GCD?",
+      "options": ["1", "2", "5", "10"],
+      "answer": 1,
+      "explanation": "2 is the largest number that divides both 2 and 10 evenly."
+    }
+  ],
+  "remember": "Remember this: find min and max in one pass, then keep taking remainders until zero."
+}

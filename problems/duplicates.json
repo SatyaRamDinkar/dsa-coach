@@ -1,0 +1,51 @@
+[
+  {
+    "sheetNumber": "023",
+    "title": "Minimum Size Subarray Sum",
+    "duplicateOf": "015",
+    "section": "01 Arrays",
+    "subsection": "Sliding Window"
+  },
+  {
+    "sheetNumber": "051",
+    "title": "Subarray Sum Equals K",
+    "duplicateOf": "047",
+    "section": "04 Hashing",
+    "subsection": ""
+  },
+  {
+    "sheetNumber": "084",
+    "title": "K Closest Points to Origin",
+    "duplicateOf": "043",
+    "section": "07 Heap",
+    "subsection": ""
+  },
+  {
+    "sheetNumber": "186",
+    "title": "Find Greatest Common Divisor of Array",
+    "duplicateOf": "006",
+    "section": "11 Math",
+    "subsection": ""
+  },
+  {
+    "sheetNumber": "187",
+    "title": "Self Dividing Numbers",
+    "duplicateOf": "007",
+    "section": "11 Math",
+    "subsection": ""
+  },
+  {
+    "sheetNumber": "196",
+    "title": "Unique Paths",
+    "duplicateOf": "182",
+    "section": "11 Math",
+    "subsection": ""
+  },
+  {
+    "sheetNumber": "206",
+    "title": "Factorial Trailing Zeroes",
+    "duplicateOf": "199",
+    "section": "11 Miscellaneous (Bit Manipulation)",
+    "subsection": ""
+  }
+]

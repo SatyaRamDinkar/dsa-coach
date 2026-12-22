@@ -1,0 +1,247 @@
+{
+  "title": "Two Sum",
+  "number": 1,
+  "difficulty": "Easy",
+  "topic": "Arrays & Hashing",
+  "statement": "You have a list of numbers and one goal number (target). Find the positions (indices) of two different numbers in the list that add up to the goal number.",
+  "examples": [
+    "nums = [2, 7, 11, 15], target = 9 -> Output: [0, 1] because 2 + 7 = 9.",
+    "nums = [3, 2, 4], target = 6 -> Output: [1, 2] because 2 + 4 = 6.",
+    "nums = [3, 3], target = 6 -> Output: [0, 1] because 3 + 3 = 6."
+  ],
+  "constraints": [
+    "The list has at least 2 numbers and at most 10,000 numbers.",
+    "Numbers can be negative, zero, or positive.",
+    "You cannot use the same position twice."
+  ],
+  "intuition": "For every number you see, ask: have I already seen its matching partner (target minus this number)?",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Check Every Pair)",
+      "idea": [
+        "Pick the first number in the list.",
+        "Add it to every number that comes after it.",
+        "If the sum equals the target, return both positions.",
+        "Keep trying until you find the matching pair."
+      ],
+      "real_life": "You want two toys that cost exactly $9. You pick one toy and test it with every other toy in the shop until two prices add up to $9.",
+      "steps": [
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [
+            0
+          ],
+          "found": [],
+          "pointers": [],
+          "caption": "Start at index 0 (value 2). We want two numbers that add up to 9."
+        },
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [
+            0,
+            1
+          ],
+          "found": [],
+          "pointers": [],
+          "caption": "Check index 0 (2) + index 1 (7) = 9. Match found!"
+        },
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [],
+          "found": [
+            0,
+            1
+          ],
+          "pointers": [],
+          "caption": "Return positions [0, 1]. Done!"
+        }
+      ],
+      "complexity": {
+        "time": "O(n^2) (slow) \u2014 we may compare every pair of numbers.",
+        "space": "O(1) (tiny) \u2014 we use no extra list or notebook."
+      },
+      "java": "public int[] bruteForce(int[] nums, int target) {\n    if (nums == null || nums.length < 2) return new int[0]; // Need 2 numbers.\n    for (int i = 0; i < nums.length; i++) { // Pick first number.\n        for (int j = i + 1; j < nums.length; j++) { // Pick later number.\n            if (nums[i] + nums[j] == target) { // Sum matches target?\n                return new int[] { i, j }; // Return both positions.\n            }\n        }\n    }\n    return new int[0]; // No pair found.\n}",
+      "python": "def bruteForce(self, nums, target):\n    if not nums or len(nums) < 2: return []  # Need 2 numbers.\n    for i in range(len(nums)):  # Pick first number.\n        for j in range(i + 1, len(nums)):  # Pick later number.\n            if nums[i] + nums[j] == target:  # Sum matches target?\n                return [i, j]  # Return both positions.\n    return []  # No pair found."
+    },
+    {
+      "key": "better",
+      "label": "Better (Sort + Two Pointers)",
+      "idea": [
+        "Pair each number with its original position so we do not lose it.",
+        "Sort the pairs from smallest number to biggest number.",
+        "Put one pointer at the start (left) and one at the end (right).",
+        "If the sum is too small, move left right. If too big, move right left."
+      ],
+      "real_life": "You line up price tags from cheapest to most expensive. One hand starts at the cheapest tag, the other at the most expensive. You move inward until they add up to $9.",
+      "steps": [
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [],
+          "found": [],
+          "pointers": [
+            0,
+            3
+          ],
+          "caption": "Sorted list! Left pointer is at 2, right pointer is at 15. Sum = 17 (too big)."
+        },
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [],
+          "found": [],
+          "pointers": [
+            0,
+            2
+          ],
+          "caption": "Move right pointer left to 11. Sum = 2 + 11 = 13 (still too big)."
+        },
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [],
+          "found": [
+            0,
+            1
+          ],
+          "pointers": [],
+          "caption": "Move right pointer left to 7. Sum = 2 + 7 = 9! Return original indices [0, 1]."
+        }
+      ],
+      "complexity": {
+        "time": "O(n log n) (faster) \u2014 sorting takes most of the time.",
+        "space": "O(n) (extra) \u2014 we store a copy of numbers with their positions."
+      },
+      "java": "public int[] better(int[] nums, int target) {\n    if (nums == null || nums.length < 2) return new int[0];\n    int[][] pairs = new int[nums.length][2]; // [value, index]\n    for (int i = 0; i < nums.length; i++) { pairs[i][0] = nums[i]; pairs[i][1] = i; }\n    Arrays.sort(pairs, (a, b) -> Integer.compare(a[0], b[0])); // Sort by value.\n    int left = 0, right = nums.length - 1;\n    while (left < right) {\n        int sum = pairs[left][0] + pairs[right][0];\n        if (sum == target) return new int[] { pairs[left][1], pairs[right][1] };\n        if (sum < target) left++; else right--;\n    }\n    return new int[0];\n}",
+      "python": "def better(self, nums, target):\n    if not nums or len(nums) < 2: return []\n    pairs = sorted((val, idx) for idx, val in enumerate(nums))  # Keep indices.\n    left, right = 0, len(pairs) - 1\n    while left < right:\n        total = pairs[left][0] + pairs[right][0]\n        if total == target: return [pairs[left][1], pairs[right][1]]\n        if total < target: left += 1\n        else: right -= 1\n    return []"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (HashMap Notebook)",
+      "idea": [
+        "Keep a small notebook (HashMap \u2014 a fast lookup table) of seen numbers.",
+        "Walk through the list one time from left to right.",
+        "For each number, compute need = target - current number.",
+        "If need is already in the notebook, we found the pair right away!"
+      ],
+      "real_life": "You write each friend's ticket price in a notebook as they enter. When a new friend comes in, you check the notebook once to see if their matching partner already arrived.",
+      "steps": [
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [
+            0
+          ],
+          "found": [],
+          "pointers": [],
+          "caption": "See 2 (index 0). Need 9 - 2 = 7. Not in notebook yet, so save 2 -> 0."
+        },
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [
+            1
+          ],
+          "found": [],
+          "pointers": [],
+          "caption": "See 7 (index 1). Need 9 - 7 = 2. YES! 2 is in our notebook at index 0!"
+        },
+        {
+          "array": [
+            2,
+            7,
+            11,
+            15
+          ],
+          "highlight": [],
+          "found": [
+            0,
+            1
+          ],
+          "pointers": [],
+          "caption": "Return [0, 1]. We only walked the list once!"
+        }
+      ],
+      "complexity": {
+        "time": "O(n) (very fast) \u2014 we visit each number only once.",
+        "space": "O(n) (extra) \u2014 our notebook can hold up to n numbers."
+      },
+      "java": "public int[] optimal(int[] nums, int target) {\n    if (nums == null || nums.length < 2) return new int[0];\n    Map<Integer, Integer> seen = new HashMap<>(); // value -> index\n    for (int i = 0; i < nums.length; i++) {\n        int need = target - nums[i]; // Partner we need.\n        if (seen.containsKey(need)) return new int[] { seen.get(need), i };\n        seen.put(nums[i], i); // Save current number.\n    }\n    return new int[0];\n}",
+      "python": "def optimal(self, nums, target):\n    if not nums or len(nums) < 2: return []\n    seen = {}  # value -> index\n    for i, num in enumerate(nums):\n        need = target - num  # Partner we need.\n        if need in seen: return [seen[need], i]\n        seen[num] = i  # Save current number.\n    return []"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "In the optimal solution, what do we store in the notebook (HashMap)?",
+      "options": [
+        "Each number and its position (index)",
+        "Only the target number",
+        "The sorted list of all numbers",
+        "The sum of every pair"
+      ],
+      "answer": 0,
+      "explanation": "We store number -> index so we can return the position when its partner shows up."
+    },
+    {
+      "question": "Why is the brute force approach slow for big lists?",
+      "options": [
+        "It uses too much memory",
+        "It checks almost every pair with two loops",
+        "It sorts the list ten times",
+        "It cannot handle negative numbers"
+      ],
+      "answer": 1,
+      "explanation": "Two nested loops mean O(n^2) checks as the list grows."
+    },
+    {
+      "question": "If nums = [2, 7, 11, 15] and target = 9, what is 'need' when we look at 7?",
+      "options": [
+        "7",
+        "9",
+        "2",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "need = target - 7 = 9 - 7 = 2."
+    }
+  ],
+  "remember": "Remember this: save each number in a notebook so you can find its missing partner in one quick pass.",
+  "sheetNumber": "002",
+  "section": "01 Arrays"
+}
