@@ -210,7 +210,7 @@
     "slug": "maximum-subarray",
     "section": "01 Arrays",
     "subsection": "Kadane's Algorithm",
-    "status": "todo",
+    "status": "done",
     "leetcodeNumber": null,
     "practiceLink": null,
     "day": 1

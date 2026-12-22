@@ -1,0 +1,61 @@
+{
+  "title": "Maximum Subarray",
+  "number": 53,
+  "sheetNumber": "018",
+  "section": "01 Arrays",
+  "difficulty": "Medium",
+  "topic": "01 Arrays · Kadane's Algorithm",
+  "statement": "Find the contiguous (side-by-side) subarray with the largest possible sum, and return that sum.",
+  "examples": [
+    "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4] -> Output: 6 (subarray [4, -1, 2, 1])",
+    "nums = [1] -> Output: 1",
+    "nums = [5, 4, -1, 7, 8] -> Output: 23"
+  ],
+  "constraints": ["1 <= nums.length <= 100,000", "-10^4 <= nums[i] <= 10^4"],
+  "intuition": "If the running sum ever drops below 0, throw it away and start fresh at the next number.",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Check Every Subarray)",
+      "idea": ["Pick every start index i.", "Pick every end index j >= i.", "Add numbers from i to j and track the max."],
+      "real_life": "You test every possible slice of a candy bar from left to right to find the tastiest slice.",
+      "steps": [
+        { "array": [-2, 1, -3, 4, -1, 2, 1], "highlight": [3, 4, 5, 6], "found": [3, 4, 5, 6], "pointers": [], "caption": "Best slice [4, -1, 2, 1] sums to 6!" }
+      ],
+      "complexity": { "time": "O(n^2) (or O(n^3) if re-summing).", "space": "O(1)." },
+      "java": "public int bruteForce(int[] nums) {\n    if (nums == null || nums.length == 0) return 0;\n    int best = nums[0];\n    for (int i = 0; i < nums.length; i++) {\n        int sum = 0;\n        for (int j = i; j < nums.length; j++) {\n            sum += nums[j];\n            best = Math.max(best, sum);\n        }\n    }\n    return best;\n}",
+      "python": "def bruteForce(self, nums):\n    if not nums: return 0\n    best = nums[0]\n    for i in range(len(nums)):\n        s = 0\n        for j in range(i, len(nums)):\n            s += nums[j]; best = max(best, s)\n    return best"
+    },
+    {
+      "key": "better",
+      "label": "Normal (Prefix Sum Minus Min Prefix)",
+      "idea": ["Keep running prefix sum.", "Track the smallest prefix sum seen so far (minPrefix).", "Candidate best = prefix - minPrefix."],
+      "real_life": "Your highest profit is today's bank balance minus the lowest balance you ever had before today.",
+      "steps": [
+        { "array": [-2, 1, -3, 4, -1, 2, 1], "highlight": [3, 4, 5, 6], "found": [], "pointers": [], "caption": "Track min prefix so far to maximize subarray sum." }
+      ],
+      "complexity": { "time": "O(n).", "space": "O(1)." },
+      "java": "public int better(int[] nums) {\n    if (nums == null || nums.length == 0) return 0;\n    int prefix = 0, minPrefix = 0, best = nums[0];\n    for (int x : nums) {\n        prefix += x;\n        best = Math.max(best, prefix - minPrefix);\n        minPrefix = Math.min(minPrefix, prefix);\n    }\n    return best;\n}",
+      "python": "def better(self, nums):\n    if not nums: return 0\n    prefix = min_p = 0; best = nums[0]\n    for x in nums:\n        prefix += x; best = max(best, prefix - min_p); min_p = min(min_p, prefix)\n    return best"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Kadane's Algorithm)",
+      "idea": ["Keep cur = current subarray sum and best = best sum so far.", "At each number x: cur = Math.max(x, cur + x).", "Update best = Math.max(best, cur)."],
+      "real_life": "If carrying old debt hurts you, drop the bag and start fresh with today's coin.",
+      "steps": [
+        { "array": [-2, 1, -3, 4, -1, 2, 1], "highlight": [3], "found": [], "pointers": [], "caption": "At 4: start fresh! cur = 4, best = 4." },
+        { "array": [-2, 1, -3, 4, -1, 2, 1], "highlight": [], "found": [3, 4, 5, 6], "pointers": [], "caption": "4 - 1 + 2 + 1 = 6! best = 6." }
+      ],
+      "complexity": { "time": "O(n) — one single pass.", "space": "O(1) — only two integers." },
+      "java": "public int optimal(int[] nums) {\n    if (nums == null || nums.length == 0) return 0;\n    int cur = nums[0], best = nums[0];\n    for (int i = 1; i < nums.length; i++) {\n        cur = Math.max(nums[i], cur + nums[i]);\n        best = Math.max(best, cur);\n    }\n    return best;\n}",
+      "python": "def optimal(self, nums):\n    if not nums: return 0\n    cur = best = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x); best = max(best, cur)\n    return best"
+    }
+  ],
+  "quiz": [
+    { "question": "In Kadane's algorithm, what do we do if cur + x is smaller than x?", "options": ["Stop the loop", "Start a new subarray at x", "Return 0", "Sort the array"], "answer": 1, "explanation": "Starting fresh at x drops the negative drag." },
+    { "question": "What is the time complexity of Kadane's algorithm?", "options": ["O(n^2)", "O(n log n)", "O(n)", "O(1)"], "answer": 2, "explanation": "One single pass through the array." },
+    { "question": "For [-2, 1, -3, 4, -1, 2, 1, -5, 4], what is the max subarray sum?", "options": ["4", "5", "6", "7"], "answer": 2, "explanation": "[4, -1, 2, 1] sums to 6." }
+  ],
+  "remember": "Remember this: if the running sum hurts the next number, start fresh at the next number."
+}
