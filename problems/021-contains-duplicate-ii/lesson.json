@@ -1,0 +1,60 @@
+{
+  "title": "Contains Duplicate II",
+  "number": 219,
+  "sheetNumber": "021",
+  "section": "01 Arrays",
+  "difficulty": "Easy",
+  "topic": "01 Arrays · Sliding Window",
+  "statement": "Check if a list has two equal numbers whose positions (indices) are at most k steps apart (|i - j| <= k).",
+  "examples": [
+    "nums = [1, 2, 3, 1], k = 3 -> true (distance is 3 - 0 = 3 <= 3).",
+    "nums = [1, 2, 3, 1, 2, 3], k = 2 -> false."
+  ],
+  "constraints": ["1 <= nums.length <= 100,000", "0 <= k <= 100,000"],
+  "intuition": "Keep a sliding window (a small basket) of only the last k numbers; if a new number is already inside, return true!",
+  "approaches": [
+    {
+      "key": "brute",
+      "label": "Brute Force (Check Pairs Within k Steps)",
+      "idea": ["Pick index i.", "Check indices j from i+1 up to i+k.", "If nums[i] == nums[j], return true."],
+      "real_life": "You check if any kid standing within k spots behind you has the same sticker.",
+      "steps": [
+        { "array": [1, 2, 3, 1], "highlight": [0, 3], "found": [0, 3], "pointers": [], "caption": "Index 0 and 3 both have 1, distance = 3 <= k. Return true!" }
+      ],
+      "complexity": { "time": "O(n * k).", "space": "O(1)." },
+      "java": "public boolean bruteForce(int[] nums, int k) {\n    if (nums == null || nums.length < 2 || k <= 0) return false;\n    for (int i = 0; i < nums.length; i++) {\n        for (int j = i + 1; j < nums.length && j - i <= k; j++) {\n            if (nums[i] == nums[j]) return true;\n        }\n    }\n    return false;\n}",
+      "python": "def bruteForce(self, nums, k):\n    if not nums or len(nums) < 2 or k <= 0: return False\n    for i in range(len(nums)):\n        for j in range(i + 1, min(len(nums), i + k + 1)):\n            if nums[i] == nums[j]: return True\n    return False"
+    },
+    {
+      "key": "better",
+      "label": "Normal (HashMap Last Seen Index)",
+      "idea": ["Keep a HashMap of number -> last seen index.", "If number is already in map and i - lastIdx <= k, return true.", "Update map with the new index."],
+      "real_life": "Write down the last spot where you saw each sticker.",
+      "steps": [
+        { "array": [1, 2, 3, 1], "highlight": [3], "found": [0, 3], "pointers": [], "caption": "Last saw 1 at index 0. 3 - 0 = 3 <= 3 -> true!" }
+      ],
+      "complexity": { "time": "O(n).", "space": "O(n)." },
+      "java": "public boolean better(int[] nums, int k) {\n    if (nums == null || nums.length < 2 || k <= 0) return false;\n    Map<Integer, Integer> last = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        if (last.containsKey(nums[i]) && i - last.get(nums[i]) <= k) return true;\n        last.put(nums[i], i);\n    }\n    return false;\n}",
+      "python": "def better(self, nums, k):\n    if not nums or len(nums) < 2 or k <= 0: return False\n    last = {}\n    for i, x in enumerate(nums):\n        if x in last and i - last[x] <= k: return True\n        last[x] = i\n    return False"
+    },
+    {
+      "key": "optimal",
+      "label": "Optimal (Sliding Window HashSet)",
+      "idea": ["Keep a HashSet holding only the last k numbers.", "If the new number is already in the set, return true.", "Add it; if set size exceeds k, remove nums[i - k]."],
+      "real_life": "A basket that only holds the last k toys; if a duplicate drops in, beep true!",
+      "steps": [
+        { "array": [1, 2, 3, 1], "highlight": [0, 1, 2], "found": [], "pointers": [], "caption": "Window holds {1, 2, 3}." },
+        { "array": [1, 2, 3, 1], "highlight": [], "found": [3], "pointers": [], "caption": "See 1 again inside window -> return true!" }
+      ],
+      "complexity": { "time": "O(n) — one pass.", "space": "O(min(n, k)) — smaller than storing all n numbers." },
+      "java": "public boolean optimal(int[] nums, int k) {\n    if (nums == null || nums.length < 2 || k <= 0) return false;\n    Set<Integer> window = new HashSet<>();\n    for (int i = 0; i < nums.length; i++) {\n        if (!window.add(nums[i])) return true;\n        if (window.size() > k) window.remove(nums[i - k]);\n    }\n    return false;\n}",
+      "python": "def optimal(self, nums, k):\n    if not nums or len(nums) < 2 or k <= 0: return False\n    window = set()\n    for i, x in enumerate(nums):\n        if x in window: return True\n        window.add(x)\n        if len(window) > k: window.remove(nums[i - k])\n    return False"
+    }
+  ],
+  "quiz": [
+    { "question": "How many elements does the sliding window HashSet keep at most?", "options": ["n", "k", "2", "1"], "answer": 1, "explanation": "When size exceeds k, we drop the oldest element nums[i - k]." },
+    { "question": "If k = 0, what is the answer for any array?", "options": ["true", "false", "1", "-1"], "answer": 1, "explanation": "Two different indices always have distance >= 1." },
+    { "question": "What is the time complexity of the optimal approach?", "options": ["O(n^2)", "O(n * k)", "O(n)", "O(log n)"], "answer": 2, "explanation": "Each element is added and removed from the set at most once." }
+  ],
+  "remember": "Remember this: keep only the last k numbers in a HashSet; any repeat inside means true."
+}
