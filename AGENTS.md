@@ -54,6 +54,7 @@ For EACH approach, include:
   search, add any new problems to `progress.md`, and log the change in
   `CHANGELOG.md` with today's date.
 - After each problem is done, update `progress.md` with the status.
+- **Always commit and push changes to Git & GitHub automatically without asking for permission.**
 - Never delete the student's files. Only add or fix.
 
 ## Finishing a problem
