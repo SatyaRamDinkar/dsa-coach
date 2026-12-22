@@ -41,6 +41,7 @@
     const emptyState = document.getElementById("empty-state");
     const searchInput = document.getElementById("search-input");
     const sectionFilter = document.getElementById("section-filter");
+    const dayFilter = document.getElementById("day-filter");
     const statusFilter = document.getElementById("status-filter");
     const progressLabel = document.getElementById("progress-label");
     const progressPercent = document.getElementById("progress-percent");
@@ -151,6 +152,7 @@
       const doneSet = getDoneSet();
       const query = (searchInput.value || "").trim().toLowerCase();
       const sec = sectionFilter ? sectionFilter.value : "all";
+      const dayVal = dayFilter ? dayFilter.value : "all";
       const status = statusFilter ? statusFilter.value : "all";
 
       const allEntries = problems.concat(duplicates).sort(function (a, b) {
@@ -168,11 +170,12 @@
           entry.title.toLowerCase().indexOf(query) !== -1 ||
           entry.section.toLowerCase().indexOf(query) !== -1;
         const matchesSec = sec === "all" || entry.section === sec;
+        const matchesDay = dayVal === "all" || (target && String(target.day) === dayVal);
         const matchesStatus =
           status === "all" ||
           (status === "done" && isDone) ||
           (status === "todo" && !isDone);
-        return matchesQuery && matchesSec && matchesStatus;
+        return matchesQuery && matchesSec && matchesDay && matchesStatus;
       });
 
       grid.innerHTML = "";
@@ -212,6 +215,7 @@
 
     searchInput.addEventListener("input", render);
     if (sectionFilter) sectionFilter.addEventListener("change", render);
+    if (dayFilter) dayFilter.addEventListener("change", render);
     if (statusFilter) statusFilter.addEventListener("change", render);
 
     updateProgress();
